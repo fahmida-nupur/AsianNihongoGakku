@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { useState, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 type Language = "en" | "bn";
 
@@ -583,36 +584,104 @@ export default function Home() {
   const [selectedLevel, setSelectedLevel] = useState<"N5" | "N4" | "N3">("N5");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
-
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const t = CONTENT[lang];
 
-  const toggleVideoPlayback = () => {
-    if (videoRef.current) {
-      if (videoRef.current.paused) {
-        videoRef.current.play();
-        setIsVideoPlaying(true);
+  const currentLevelData = t.detailsSection.levels.find((l) => l.id === selectedLevel) || t.detailsSection.levels[0];
+
+  const navigateTo = useCallback((path: string, e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+
+    if (path === "/" || path === "#" || !path) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.location.pathname !== "/" || window.location.hash) {
+        window.history.pushState(null, "", "/");
+      }
+      return;
+    }
+
+    const targetId = path.replace(/^\//, "").replace(/^#/, "");
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+    const cleanPath = `/${targetId}`;
+    if (window.location.pathname !== cleanPath || window.location.hash) {
+      window.history.pushState(null, "", cleanPath);
+    }
+  }, []);
+
+  // Clean initial hash (e.g. /# or /#courses) and handle direct deep links (/courses)
+  useEffect(() => {
+    if (window.location.hash) {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash) {
+        const el = document.getElementById(hash);
+        if (el) {
+          setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 150);
+        }
+        window.history.replaceState(null, "", `/${hash}`);
       } else {
-        videoRef.current.pause();
-        setIsVideoPlaying(false);
+        window.history.replaceState(null, "", window.location.pathname === "/" ? "/" : window.location.pathname);
+      }
+      return;
+    }
+
+    const path = window.location.pathname.replace(/^\//, "");
+    if (path) {
+      const el = document.getElementById(path);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 150);
       }
     }
-  };
+  }, []);
 
-  const currentLevelData = t.detailsSection.levels.find((l) => l.id === selectedLevel) || t.detailsSection.levels[0];
+  // Handle browser back and forward buttons
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname.replace(/^\//, "");
+      if (path) {
+        const el = document.getElementById(path);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  // Track scroll position to reveal the navigation bar background
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 30);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
       
       {/* ── Floating Pill Navigation Bar ───────────────────── */}
-      <header className="fixed top-4 inset-x-0 z-50 px-3 sm:px-5">
+      <header className="fixed top-4 inset-x-0 z-50 px-3 sm:px-5 transition-all duration-300">
         <div className="max-w-[1400px] mx-auto">
-          <div className="flex items-center justify-between gap-3 px-5 py-2.5 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-lg border border-slate-200/60 dark:border-zinc-800/60 rounded-full shadow-lg shadow-black/5 dark:shadow-black/40 transition-colors duration-200">
+          <div
+            className={`flex items-center justify-between gap-3 px-5 py-2.5 rounded-full transition-all duration-300 ${
+              isScrolled
+                ? "bg-white/90 dark:bg-zinc-950/90 backdrop-blur-lg border border-slate-200/60 dark:border-zinc-800/60 shadow-lg shadow-black/5 dark:shadow-black/40"
+                : "bg-transparent border border-transparent shadow-none"
+            }`}
+          >
 
             {/* Logo + Brand */}
-            <a href="#" className="flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/"
+              onClick={(e) => navigateTo("/", e)}
+              className="flex items-center gap-2.5 shrink-0"
+            >
               <div className="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shadow-sm bg-white shrink-0">
                 <Image
                   src="/asian.jpeg"
@@ -624,23 +693,41 @@ export default function Home() {
                 />
               </div>
               <div className="hidden sm:block">
-                <span className="text-sm font-bold tracking-tight text-slate-900 dark:text-white block leading-tight">
+                <span
+                  className={`text-sm font-bold tracking-tight block leading-tight transition-colors ${
+                    isScrolled
+                      ? "text-slate-900 dark:text-white"
+                      : "text-white drop-shadow-sm"
+                  }`}
+                >
                   Asian nihongo gakku
                 </span>
-                <span className="text-[10px] font-medium text-red-600 dark:text-red-400 tracking-wide block">
+                <span
+                  className={`text-[10px] font-medium tracking-wide block transition-colors ${
+                    isScrolled
+                      ? "text-red-600 dark:text-red-400"
+                      : "text-red-400 font-semibold"
+                  }`}
+                >
                   アジア日本語学校
                 </span>
               </div>
-            </a>
+            </Link>
 
             {/* Desktop Nav Links */}
-            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-              <a href="#about" className="hover:text-red-600 dark:hover:text-red-400 transition-colors">{t.nav.about}</a>
-              <a href="#courses" className="hover:text-red-600 dark:hover:text-red-400 transition-colors">{t.nav.courses}</a>
-              <a href="#curriculum" className="hover:text-red-600 dark:hover:text-red-400 transition-colors">{t.nav.curriculum}</a>
-              <a href="#gallery" className="hover:text-red-600 dark:hover:text-red-400 transition-colors">{t.nav.gallery}</a>
-              <a href="#faq" className="hover:text-red-600 dark:hover:text-red-400 transition-colors">{t.nav.faq}</a>
-              <a href="#contact" className="hover:text-red-600 dark:hover:text-red-400 transition-colors">{t.nav.contact}</a>
+            <nav
+              className={`hidden lg:flex items-center gap-6 text-sm transition-colors ${
+                isScrolled
+                  ? "font-medium text-slate-600 dark:text-slate-300"
+                  : "font-semibold text-white/95 drop-shadow-sm"
+              }`}
+            >
+              <Link href="/about" onClick={(e) => navigateTo("/about", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.about}</Link>
+              <Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.courses}</Link>
+              <Link href="/curriculum" onClick={(e) => navigateTo("/curriculum", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.curriculum}</Link>
+              <Link href="/gallery" onClick={(e) => navigateTo("/gallery", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.gallery}</Link>
+              <Link href="/faq" onClick={(e) => navigateTo("/faq", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.faq}</Link>
+              <Link href="/contact" onClick={(e) => navigateTo("/contact", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.contact}</Link>
             </nav>
 
             {/* Right Side Controls: Facebook → Lang Toggle → Theme → Hamburger */}
@@ -660,14 +747,22 @@ export default function Home() {
               </a>
 
               {/* Language Toggle */}
-              <div className="flex items-center bg-slate-100 dark:bg-zinc-900 rounded-full p-0.5 border border-slate-200 dark:border-zinc-700">
+              <div
+                className={`flex items-center rounded-full p-0.5 border transition-colors ${
+                  isScrolled
+                    ? "bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-700"
+                    : "bg-black/35 backdrop-blur-sm border-white/20"
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setLang("en")}
                   className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
                     lang === "en"
                       ? "bg-red-600 text-white shadow-sm"
-                      : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                      : isScrolled
+                      ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                      : "text-white/80 hover:text-white"
                   }`}
                   aria-label="Switch to English"
                 >
@@ -679,7 +774,9 @@ export default function Home() {
                   className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
                     lang === "bn"
                       ? "bg-red-600 text-white shadow-sm"
-                      : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                      : isScrolled
+                      ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                      : "text-white/80 hover:text-white"
                   }`}
                   aria-label="Switch to Bengali"
                 >
@@ -693,7 +790,11 @@ export default function Home() {
               {/* Mobile Hamburger */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-full border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors"
+                className={`lg:hidden p-2 rounded-full border transition-colors ${
+                  isScrolled
+                    ? "border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-900"
+                    : "border-white/25 bg-black/35 text-white hover:bg-black/50"
+                }`}
                 aria-label="Toggle Navigation Menu"
               >
                 <svg style={{width:"18px",height:"18px"}} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -711,21 +812,24 @@ export default function Home() {
           {mobileMenuOpen && (
             <div className="lg:hidden mt-2 mx-2 rounded-2xl border border-slate-200/60 dark:border-zinc-800/60 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg shadow-xl shadow-black/10 dark:shadow-black/40 px-4 py-4 flex flex-col gap-1">
               {[
-                { href: "#about", label: t.nav.about },
-                { href: "#courses", label: t.nav.courses },
-                { href: "#curriculum", label: t.nav.curriculum },
-                { href: "#gallery", label: t.nav.gallery },
-                { href: "#faq", label: t.nav.faq },
-                { href: "#contact", label: t.nav.contact },
-              ].map(({ href, label }) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={() => setMobileMenuOpen(false)}
+                { path: "/about", label: t.nav.about },
+                { path: "/courses", label: t.nav.courses },
+                { path: "/curriculum", label: t.nav.curriculum },
+                { path: "/gallery", label: t.nav.gallery },
+                { path: "/faq", label: t.nav.faq },
+                { path: "/contact", label: t.nav.contact },
+              ].map(({ path, label }) => (
+                <Link
+                  key={path}
+                  href={path}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    navigateTo(path, e);
+                  }}
                   className="text-sm font-medium py-2.5 px-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-red-600 dark:hover:text-red-400 transition-colors"
                 >
                   {label}
-                </a>
+                </Link>
               ))}
               <div className="pt-2 mt-1 border-t border-slate-200 dark:border-zinc-800 flex gap-2">
                 <a
@@ -750,56 +854,24 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Spacer to push content below fixed navbar */}
-      <div className="h-20" />
-
-      {/* ── Hero Section with Live Mount Fuji Video Background ── */}
+      {/* ── Hero Section with Background Picture (jugi.jpg) ── */}
       <section className="relative min-h-[580px] lg:min-h-[680px] flex items-center justify-center overflow-hidden bg-slate-950 text-white">
         
-        {/* Background Video */}
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/fuji-poster.jpg"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/fuji-video.webm" type="video/webm" />
-          <source src="/fuji-video.mp4" type="video/mp4" />
-        </video>
+        {/* Background Image */}
+        <Image
+          src="/jugi.jpg"
+          alt="Mount Fuji Background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
 
-        {/* Clean Solid Dark Tint Overlay (NO Gradients) */}
+        {/* Clean Solid Dark Tint Overlay */}
         <div className="absolute inset-0 bg-slate-950/70" />
 
-        {/* Video Pause / Play Accessibility Control */}
-        <button
-          onClick={toggleVideoPlayback}
-          className="absolute bottom-5 right-5 z-20 flex items-center gap-2 bg-slate-900/80 hover:bg-slate-900 text-slate-300 hover:text-white px-3 py-1.5 rounded-md text-xs border border-slate-700 transition-colors backdrop-blur-sm"
-          title={isVideoPlaying ? "Pause background video" : "Play background video"}
-          aria-label={isVideoPlaying ? "Pause background video" : "Play background video"}
-        >
-          {isVideoPlaying ? (
-            <>
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              {lang === "en" ? "Fuji Live Video: Playing" : "ফুজি লাইভ ভিডিও: চালু"}
-            </>
-          ) : (
-            <>
-              <span className="w-2 h-2 rounded-full bg-slate-500"></span>
-              {lang === "en" ? "Video: Paused" : "ভিডিও: স্থগিত"}
-            </>
-          )}
-        </button>
-
         {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 text-xs font-semibold tracking-wider uppercase mb-6">
-            <span className="w-2 h-2 rounded-full bg-red-500"></span>
-            {t.hero.badge}
-          </div>
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 pb-20 text-center">
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
             {t.hero.titlePrimary} <br className="hidden sm:inline" />
@@ -814,23 +886,25 @@ export default function Home() {
             Japanese Language &amp; Visa Consultancy Center in BD
           </p>
 
-          <p className="text-base sm:text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
+          <p className="text-base sm:text-lg lg:text-xl font-bold text-white max-w-3xl mx-auto leading-relaxed mb-10 drop-shadow-sm">
             {t.hero.subtitle}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a
-              href="#courses"
+            <Link
+              href="/courses"
+              onClick={(e) => navigateTo("/courses", e)}
               className="w-full sm:w-auto inline-flex items-center justify-center rounded-md bg-red-600 hover:bg-red-700 px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors"
             >
               {t.hero.ctaPrimary} →
-            </a>
-            <a
-              href="#curriculum"
+            </Link>
+            <Link
+              href="/curriculum"
+              onClick={(e) => navigateTo("/curriculum", e)}
               className="w-full sm:w-auto inline-flex items-center justify-center rounded-md border border-slate-600 bg-slate-900/90 hover:bg-slate-800 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-colors"
             >
               {t.hero.ctaSecondary}
-            </a>
+            </Link>
           </div>
 
           {/* Key Facts Row */}
@@ -967,12 +1041,13 @@ export default function Home() {
 
                   {/* Informational Action */}
                   <div className="pt-4 border-t border-slate-200 dark:border-zinc-800">
-                    <a
-                      href="#contact"
+                    <Link
+                      href="/contact"
+                      onClick={(e) => navigateTo("/contact", e)}
                       className="w-full inline-flex items-center justify-center rounded bg-slate-900 dark:bg-zinc-900 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-semibold py-2.5 transition-colors"
                     >
                       {lang === "en" ? "Inquire Regarding " + lvl.id : lvl.id + " সম্পর্কে বিস্তারিত জানুন"} →
-                    </a>
+                    </Link>
                   </div>
 
                 </div>
@@ -1365,11 +1440,11 @@ export default function Home() {
                 {t.footer.quickLinks}
               </h4>
               <ul className="space-y-1.5 text-slate-400">
-                <li><a href="#about" className="hover:text-white transition-colors">{t.nav.about}</a></li>
-                <li><a href="#courses" className="hover:text-white transition-colors">{t.nav.courses}</a></li>
-                <li><a href="#curriculum" className="hover:text-white transition-colors">{t.nav.curriculum}</a></li>
-                <li><a href="#gallery" className="hover:text-white transition-colors">{t.nav.gallery}</a></li>
-                <li><a href="#faq" className="hover:text-white transition-colors">{t.nav.faq}</a></li>
+                <li><Link href="/about" onClick={(e) => navigateTo("/about", e)} className="hover:text-white transition-colors">{t.nav.about}</Link></li>
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">{t.nav.courses}</Link></li>
+                <li><Link href="/curriculum" onClick={(e) => navigateTo("/curriculum", e)} className="hover:text-white transition-colors">{t.nav.curriculum}</Link></li>
+                <li><Link href="/gallery" onClick={(e) => navigateTo("/gallery", e)} className="hover:text-white transition-colors">{t.nav.gallery}</Link></li>
+                <li><Link href="/faq" onClick={(e) => navigateTo("/faq", e)} className="hover:text-white transition-colors">{t.nav.faq}</Link></li>
               </ul>
             </div>
 
@@ -1379,10 +1454,10 @@ export default function Home() {
                 {t.footer.curriculumLinks}
               </h4>
               <ul className="space-y-1.5 text-slate-400">
-                <li><a href="#courses" className="hover:text-white transition-colors">JLPT N5 (Basic Foundation)</a></li>
-                <li><a href="#courses" className="hover:text-white transition-colors">JLPT N4 (Elementary Communication)</a></li>
-                <li><a href="#courses" className="hover:text-white transition-colors">JLPT N3 (Intermediate Independence)</a></li>
-                <li><a href="#contact" className="hover:text-white transition-colors">SSW & University Advisory</a></li>
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">JLPT N5 (Basic Foundation)</Link></li>
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">JLPT N4 (Elementary Communication)</Link></li>
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">JLPT N3 (Intermediate Independence)</Link></li>
+                <li><Link href="/contact" onClick={(e) => navigateTo("/contact", e)} className="hover:text-white transition-colors">SSW & University Advisory</Link></li>
               </ul>
             </div>
 

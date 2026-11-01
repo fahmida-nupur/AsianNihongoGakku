@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return [
+      { source: "/about", destination: "/" },
+      { source: "/courses", destination: "/" },
+      { source: "/curriculum", destination: "/" },
+      { source: "/gallery", destination: "/" },
+      { source: "/faq", destination: "/" },
+      { source: "/contact", destination: "/" },
+    ];
+  },
 };
 
 export default nextConfig;
