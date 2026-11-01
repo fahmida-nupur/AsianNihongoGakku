@@ -690,16 +690,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
+    <div dir="ltr" className="min-h-screen w-full max-w-full overflow-x-clip bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
       
       {/* ── Floating Pill Navigation Bar ───────────────────── */}
-      <header className="fixed top-4 inset-x-0 z-50 px-3 sm:px-5 transition-all duration-300">
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-5 transition-all duration-300">
         <div className="max-w-[1400px] mx-auto">
           <div
-            className={`flex items-center justify-between gap-3 px-5 py-2.5 rounded-full transition-all duration-300 ${
-              isScrolled
-                ? "bg-white/90 dark:bg-zinc-950/90 backdrop-blur-lg border border-slate-200/60 dark:border-zinc-800/60 shadow-lg shadow-black/5 dark:shadow-black/40"
-                : "bg-transparent border border-transparent shadow-none"
+            className={`flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 ${
+              isScrolled || mobileMenuOpen
+                ? "bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border border-slate-200/80 dark:border-zinc-800/80 shadow-lg shadow-black/5 dark:shadow-black/40"
+                : "bg-black/35 backdrop-blur-md border border-white/20 shadow-none"
             }`}
           >
 
@@ -722,7 +722,7 @@ export default function Home() {
               <div className="hidden sm:block">
                 <span
                   className={`text-sm font-bold tracking-tight block leading-tight transition-colors ${
-                    isScrolled
+                    isScrolled || mobileMenuOpen
                       ? "text-slate-900 dark:text-white"
                       : "text-white drop-shadow-sm"
                   }`}
@@ -731,7 +731,7 @@ export default function Home() {
                 </span>
                 <span
                   className={`text-[10px] font-medium tracking-wide block transition-colors ${
-                    isScrolled
+                    isScrolled || mobileMenuOpen
                       ? "text-red-600 dark:text-red-400"
                       : "text-red-400 font-semibold"
                   }`}
@@ -781,7 +781,7 @@ export default function Home() {
             </nav>
 
             {/* Right Side Controls: Facebook → Lang Toggle → Theme → Hamburger */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
               {/* Facebook Icon Only */}
               <a
@@ -799,7 +799,7 @@ export default function Home() {
               {/* Language Toggle */}
               <div
                 className={`flex items-center rounded-full p-0.5 border transition-colors ${
-                  isScrolled
+                  isScrolled || mobileMenuOpen
                     ? "bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-700"
                     : "bg-black/35 backdrop-blur-sm border-white/20"
                 }`}
@@ -807,10 +807,10 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setLang("en")}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
+                  className={`px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
                     lang === "en"
                       ? "bg-red-600 text-white shadow-sm"
-                      : isScrolled
+                      : isScrolled || mobileMenuOpen
                       ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       : "text-white/80 hover:text-white"
                   }`}
@@ -821,10 +821,10 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setLang("bn")}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
+                  className={`px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
                     lang === "bn"
                       ? "bg-red-600 text-white shadow-sm"
-                      : isScrolled
+                      : isScrolled || mobileMenuOpen
                       ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       : "text-white/80 hover:text-white"
                   }`}
@@ -837,7 +837,7 @@ export default function Home() {
               {/* Theme Toggle */}
               <ThemeToggle
                 className={
-                  isScrolled
+                  isScrolled || mobileMenuOpen
                     ? "text-slate-700 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400"
                     : "text-white/90 hover:text-white"
                 }
@@ -847,7 +847,7 @@ export default function Home() {
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className={`lg:hidden p-2 rounded-full border transition-colors ${
-                  isScrolled
+                  isScrolled || mobileMenuOpen
                     ? "border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-900"
                     : "border-white/25 bg-black/35 text-white hover:bg-black/50"
                 }`}
@@ -864,53 +864,52 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Mobile Dropdown Menu */}
+          {/* Mobile Dropdown Menu (Centered, portfolio style, WhatsApp removed) */}
           {mobileMenuOpen && (
-            <div className="lg:hidden mt-2 mx-2 rounded-2xl border border-slate-200/60 dark:border-zinc-800/60 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg shadow-xl shadow-black/10 dark:shadow-black/40 px-4 py-4 flex flex-col gap-1">
-              {[
-                { id: "about", label: t.nav.about },
-                { id: "courses", label: t.nav.courses },
-                { id: "curriculum", label: t.nav.curriculum },
-                { id: "gallery", label: t.nav.gallery },
-                { id: "faq", label: t.nav.faq },
-                { id: "contact", label: t.nav.contact },
-              ].map(({ id, label }) => {
-                const isActive = activeSection === id;
-                return (
-                  <Link
-                    key={id}
-                    href={`/${id}`}
-                    onClick={(e) => {
-                      setMobileMenuOpen(false);
-                      setActiveSection(id);
-                      navigateTo(`/${id}`, e);
-                    }}
-                    className={`text-sm font-medium py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between ${
-                      isActive
-                        ? "bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 font-bold border-l-4 border-red-600"
-                        : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-red-600 dark:hover:text-red-400"
-                    }`}
-                  >
-                    <span>{label}</span>
-                  </Link>
-                );
-              })}
-              <div className="pt-2 mt-1 border-t border-slate-200 dark:border-zinc-800 flex gap-2">
-                <a
-                  href="https://wa.me/818061471903"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold"
-                >
-                  WhatsApp
-                </a>
+            <div className="lg:hidden mt-2 mx-auto max-w-sm rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-2xl shadow-black/10 dark:shadow-black/50 p-3 sm:p-4 flex flex-col items-center gap-1">
+              <nav className="w-full flex flex-col items-center gap-1">
+                {[
+                  { id: "about", label: t.nav.about },
+                  { id: "courses", label: t.nav.courses },
+                  { id: "curriculum", label: t.nav.curriculum },
+                  { id: "gallery", label: t.nav.gallery },
+                  { id: "faq", label: t.nav.faq },
+                  { id: "contact", label: t.nav.contact },
+                ].map(({ id, label }) => {
+                  const isActive = activeSection === id;
+                  return (
+                    <Link
+                      key={id}
+                      href={`/${id}`}
+                      onClick={(e) => {
+                        setMobileMenuOpen(false);
+                        setActiveSection(id);
+                        navigateTo(`/${id}`, e);
+                      }}
+                      className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-semibold transition-all duration-200 flex items-center justify-center ${
+                        isActive
+                          ? "bg-red-600 text-white font-bold shadow-sm"
+                          : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-red-600 dark:hover:text-red-400"
+                      }`}
+                    >
+                      <span>{label}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              {/* Centered Facebook Button */}
+              <div className="w-full pt-2.5 mt-1 border-t border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-center">
                 <a
                   href="https://www.facebook.com/profile.php?id=61595811685112"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-blue-600 text-white text-xs font-bold"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors"
                 >
-                  Facebook
+                  <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  <span>Facebook</span>
                 </a>
               </div>
             </div>
@@ -1187,12 +1186,12 @@ export default function Home() {
           </div>
 
           {/* Level Switcher Tab Buttons */}
-          <div className="flex justify-center gap-3 mb-10">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
             {(["N5", "N4", "N3"] as const).map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
-                className={`px-6 py-2.5 rounded-full text-sm font-bold border transition-colors ${
+                className={`px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold border transition-colors ${
                   selectedLevel === lvl
                     ? "bg-red-600 text-white border-red-600 shadow-sm"
                     : "bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-zinc-800 hover:border-red-400"
