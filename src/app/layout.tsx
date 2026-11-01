@@ -3,8 +3,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Asian nihongo gakku — Asian nihongo gakku.bd",
-  description: "Official Japanese Language Academy (JLPT N5 to N3) and Japan Education Advisory.",
+  title: "Asian nihongo gakku",
+  description: "Japanese Language and Visa Consaltancy Center",
   icons: {
     icon: "/asian.jpeg",
   },
