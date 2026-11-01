@@ -662,7 +662,7 @@ export default function Home() {
 
   // Scroll spy to detect active section for navigation underline
   useEffect(() => {
-    const sectionIds = ["courses", "curriculum", "gallery", "about", "faq", "contact"];
+    const sectionIds = ["about", "courses", "curriculum", "gallery", "faq", "contact"];
     const handleScrollSpy = () => {
       if (window.scrollY < 120) {
         setActiveSection("");
@@ -987,8 +987,46 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Academic Methodology Features (About Us) ────────── */}
+      <section id="about" className="py-20 bg-white dark:bg-black transition-colors duration-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
+              {t.features.tag}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-white">
+              {t.features.title}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+              {t.features.subtitle}
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {t.features.items.map((f, i) => (
+              <div
+                key={i}
+                className="p-6 rounded-xl bg-slate-50 dark:bg-zinc-950 border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-sm hover:shadow-lg transition-all duration-300 space-y-2.5 group"
+              >
+                <div className="w-8 h-8 rounded bg-red-600 text-white font-bold flex items-center justify-center text-xs group-hover:scale-105 transition-transform">
+                  0{i + 1}
+                </div>
+                <h3 className="text-base font-bold text-slate-950 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+                  {f.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {f.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
       {/* ── 3 Detailed Cards for JLPT N5, N4, N3 ──────────────── */}
-      <section id="courses" className="py-20 bg-slate-50 dark:bg-zinc-950 transition-colors duration-200">
+      <section id="courses" className="py-20 bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -1271,46 +1309,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Academic Methodology Features ───────────────────── */}
-      <section id="about" className="py-20 bg-white dark:bg-black border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
-              {t.features.tag}
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-white">
-              {t.features.title}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-              {t.features.subtitle}
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {t.features.items.map((f, i) => (
-              <div
-                key={i}
-                className="p-6 rounded-xl bg-slate-50 dark:bg-zinc-950 border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-sm hover:shadow-lg transition-all duration-300 space-y-2.5 group"
-              >
-                <div className="w-8 h-8 rounded bg-red-600 text-white font-bold flex items-center justify-center text-xs group-hover:scale-105 transition-transform">
-                  0{i + 1}
-                </div>
-                <h3 className="text-base font-bold text-slate-950 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
-                  {f.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {f.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
       {/* ── FAQ Section ──────────────────────────────────────── */}
-      <section id="faq" className="py-20 bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
+      <section id="faq" className="py-20 bg-white dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -1337,9 +1337,17 @@ export default function Home() {
                   aria-expanded={openFaq === idx}
                 >
                   <span>{item.q}</span>
-                  <span className="text-red-600 text-base font-mono shrink-0">
-                    {openFaq === idx ? "—" : "+"}
-                  </span>
+                  <svg
+                    className={`w-5 h-5 text-red-600 shrink-0 transition-transform duration-300 ${
+                      openFaq === idx ? "rotate-180" : "rotate-0"
+                    }`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2.5}
+                    stroke="currentColor"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
                 </button>
                 {openFaq === idx && (
                   <div className="px-6 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-900 pt-3">
@@ -1354,7 +1362,7 @@ export default function Home() {
       </section>
 
       {/* ── Footer / Official Academy Contact ───────────────── */}
-      <footer id="contact" className="bg-slate-100 dark:bg-black text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-zinc-800 pt-16 pb-12 transition-colors duration-200">
+      <footer id="contact" className="bg-slate-100 dark:bg-black text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-zinc-800 pt-16 pb-4 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Main Footer Brand & Direct Contact Cards Grid */}
@@ -1370,10 +1378,8 @@ export default function Home() {
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
                     Asian nihongo gakku
                   </h3>
-                  <div className="flex items-center gap-2 mt-0.5">
+                  <div className="mt-0.5">
                     <span className="text-xs text-red-600 dark:text-red-400 font-mono font-bold tracking-wider">アジア日本語学校</span>
-                    <span className="text-slate-400 dark:text-slate-600">|</span>
-                    <span className="text-xs text-slate-600 dark:text-slate-400 font-mono">Asian nihongo gakku.bd</span>
                   </div>
                 </div>
               </div>
@@ -1488,9 +1494,6 @@ export default function Home() {
                   <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     Asian nihongo gakkubd
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
-                    Asian nihongo gakku.bd
-                  </div>
                 </div>
               </a>
 
@@ -1510,7 +1513,7 @@ export default function Home() {
                 <strong className="text-slate-900 dark:text-slate-200">Name:</strong> Asian nihongo gakku
               </p>
               <p className="text-slate-600 dark:text-slate-400">
-                <strong className="text-slate-900 dark:text-slate-200">Website:</strong> Asian nihongo gakku.bd
+                <strong className="text-slate-900 dark:text-slate-200">Website:</strong> asiannihongogakku.com
               </p>
               <p className="text-slate-600 dark:text-slate-400">
                 <strong className="text-slate-900 dark:text-slate-200">Facebook:</strong> Asian nihongo gakkubd
@@ -1563,8 +1566,8 @@ export default function Home() {
           </div>
 
           {/* Bottom Copyright & Credit Bar */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <p>© 2026 Asian nihongo gakku.bd. {t.footer.rights}</p>
+          <div className="pt-3.5 pb-1 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <p>© 2026 {t.footer.rights}</p>
             <p className="font-mono">{t.footer.developerCredit}</p>
           </div>
 
