@@ -612,28 +612,18 @@ export default function Home() {
     }
   }, []);
 
-  // Clean initial hash (e.g. /# or /#courses) and handle direct deep links (/courses)
+  // Ensure page refresh always stays at the top of Home (/) and disable browser scroll restoration
   useEffect(() => {
-    if (window.location.hash) {
-      const hash = window.location.hash.replace(/^#/, "");
-      if (hash) {
-        const el = document.getElementById(hash);
-        if (el) {
-          setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 150);
-        }
-        window.history.replaceState(null, "", `/${hash}`);
-      } else {
-        window.history.replaceState(null, "", window.location.pathname === "/" ? "/" : window.location.pathname);
-      }
-      return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
     }
 
-    const path = window.location.pathname.replace(/^\//, "");
-    if (path) {
-      const el = document.getElementById(path);
-      if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 150);
-      }
+    // Always scroll instantly to the top on page load/refresh
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    // Always reset path to clean "/" on load/refresh so it stays on home page
+    if (window.location.pathname !== "/" || window.location.hash) {
+      window.history.replaceState(null, "", "/");
     }
   }, []);
 
