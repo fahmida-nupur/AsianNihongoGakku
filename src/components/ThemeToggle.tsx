@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 
 const emptySubscribe = () => () => {};
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -14,18 +14,17 @@ export function ThemeToggle() {
   );
 
   if (!mounted) {
-    return (
-      <div className="w-9 h-9 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-900 animate-pulse" />
-    );
+    return <div className="w-8 h-8 bg-transparent" />;
   }
 
   const isDark = theme === "dark";
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm"
+      className={`relative w-8 h-8 flex items-center justify-center bg-transparent border-0 outline-none p-0 cursor-pointer transition-colors ${className}`}
     >
       {/* Sun icon */}
       <svg
@@ -34,8 +33,8 @@ export function ThemeToggle() {
         viewBox="0 0 24 24"
         strokeWidth={1.8}
         stroke="currentColor"
-        className={`absolute w-4.5 h-4.5 transition-all duration-300 ${
-          isDark ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-0"
+        className={`absolute w-5 h-5 transition-all duration-300 ${
+          isDark ? "opacity-100 rotate-0 scale-100 text-amber-400" : "opacity-0 -rotate-90 scale-0 pointer-events-none"
         }`}
       >
         <path
@@ -51,8 +50,8 @@ export function ThemeToggle() {
         viewBox="0 0 24 24"
         strokeWidth={1.8}
         stroke="currentColor"
-        className={`absolute w-4.5 h-4.5 transition-all duration-300 ${
-          isDark ? "opacity-0 rotate-90 scale-0" : "opacity-100 rotate-0 scale-100"
+        className={`absolute w-5 h-5 transition-all duration-300 ${
+          isDark ? "opacity-0 rotate-90 scale-0 pointer-events-none" : "opacity-100 rotate-0 scale-100 text-current"
         }`}
       >
         <path

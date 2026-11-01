@@ -585,6 +585,7 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   const t = CONTENT[lang];
 
@@ -652,6 +653,35 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Scroll spy to detect active section for navigation underline
+  useEffect(() => {
+    const sectionIds = ["courses", "curriculum", "gallery", "about", "faq", "contact"];
+    const handleScrollSpy = () => {
+      if (window.scrollY < 120) {
+        setActiveSection("");
+        return;
+      }
+      if (window.innerHeight + Math.round(window.scrollY) >= document.documentElement.scrollHeight - 60) {
+        setActiveSection("contact");
+        return;
+      }
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 200 && rect.bottom >= 150) {
+            setActiveSection(id);
+            break;
+          }
+        }
+      }
+    };
+
+    handleScrollSpy();
+    window.addEventListener("scroll", handleScrollSpy, { passive: true });
+    return () => window.removeEventListener("scroll", handleScrollSpy);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
       
@@ -705,19 +735,42 @@ export default function Home() {
             </Link>
 
             {/* Desktop Nav Links */}
-            <nav
-              className={`hidden lg:flex items-center gap-6 text-sm transition-colors ${
-                isScrolled
-                  ? "font-medium text-slate-600 dark:text-slate-300"
-                  : "font-semibold text-white/95 drop-shadow-sm"
-              }`}
-            >
-              <Link href="/about" onClick={(e) => navigateTo("/about", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.about}</Link>
-              <Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.courses}</Link>
-              <Link href="/curriculum" onClick={(e) => navigateTo("/curriculum", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.curriculum}</Link>
-              <Link href="/gallery" onClick={(e) => navigateTo("/gallery", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.gallery}</Link>
-              <Link href="/faq" onClick={(e) => navigateTo("/faq", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.faq}</Link>
-              <Link href="/contact" onClick={(e) => navigateTo("/contact", e)} className="hover:text-red-500 dark:hover:text-red-400 transition-colors">{t.nav.contact}</Link>
+            <nav className="hidden lg:flex items-center gap-6 text-sm">
+              {[
+                { id: "about", label: t.nav.about },
+                { id: "courses", label: t.nav.courses },
+                { id: "curriculum", label: t.nav.curriculum },
+                { id: "gallery", label: t.nav.gallery },
+                { id: "faq", label: t.nav.faq },
+                { id: "contact", label: t.nav.contact },
+              ].map(({ id, label }) => {
+                const isActive = activeSection === id;
+                return (
+                  <Link
+                    key={id}
+                    href={`/${id}`}
+                    onClick={(e) => {
+                      setActiveSection(id);
+                      navigateTo(`/${id}`, e);
+                    }}
+                    className={`relative py-1 transition-colors group ${
+                      isActive
+                        ? "text-red-600 dark:text-red-400 font-bold"
+                        : isScrolled
+                        ? "font-medium text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400"
+                        : "font-semibold text-white/95 hover:text-white"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    {/* Animated underline on hover, always visible when active */}
+                    <span
+                      className={`absolute bottom-0 left-0 h-0.5 bg-red-600 dark:bg-red-500 rounded-full transition-all duration-200 ${
+                        isActive ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* Right Side Controls: Facebook → Lang Toggle → Theme → Hamburger */}
@@ -775,7 +828,13 @@ export default function Home() {
               </div>
 
               {/* Theme Toggle */}
-              <ThemeToggle />
+              <ThemeToggle
+                className={
+                  isScrolled
+                    ? "text-slate-700 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400"
+                    : "text-white/90 hover:text-white"
+                }
+              />
 
               {/* Mobile Hamburger */}
               <button
@@ -802,25 +861,33 @@ export default function Home() {
           {mobileMenuOpen && (
             <div className="lg:hidden mt-2 mx-2 rounded-2xl border border-slate-200/60 dark:border-zinc-800/60 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg shadow-xl shadow-black/10 dark:shadow-black/40 px-4 py-4 flex flex-col gap-1">
               {[
-                { path: "/about", label: t.nav.about },
-                { path: "/courses", label: t.nav.courses },
-                { path: "/curriculum", label: t.nav.curriculum },
-                { path: "/gallery", label: t.nav.gallery },
-                { path: "/faq", label: t.nav.faq },
-                { path: "/contact", label: t.nav.contact },
-              ].map(({ path, label }) => (
-                <Link
-                  key={path}
-                  href={path}
-                  onClick={(e) => {
-                    setMobileMenuOpen(false);
-                    navigateTo(path, e);
-                  }}
-                  className="text-sm font-medium py-2.5 px-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-                >
-                  {label}
-                </Link>
-              ))}
+                { id: "about", label: t.nav.about },
+                { id: "courses", label: t.nav.courses },
+                { id: "curriculum", label: t.nav.curriculum },
+                { id: "gallery", label: t.nav.gallery },
+                { id: "faq", label: t.nav.faq },
+                { id: "contact", label: t.nav.contact },
+              ].map(({ id, label }) => {
+                const isActive = activeSection === id;
+                return (
+                  <Link
+                    key={id}
+                    href={`/${id}`}
+                    onClick={(e) => {
+                      setMobileMenuOpen(false);
+                      setActiveSection(id);
+                      navigateTo(`/${id}`, e);
+                    }}
+                    className={`text-sm font-medium py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between ${
+                      isActive
+                        ? "bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 font-bold border-l-4 border-red-600"
+                        : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-red-600 dark:hover:text-red-400"
+                    }`}
+                  >
+                    <span>{label}</span>
+                  </Link>
+                );
+              })}
               <div className="pt-2 mt-1 border-t border-slate-200 dark:border-zinc-800 flex gap-2">
                 <a
                   href="https://wa.me/818061471903"
@@ -1067,10 +1134,10 @@ export default function Home() {
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
-                className={`px-6 py-2.5 rounded text-sm font-bold border transition-colors ${
+                className={`px-6 py-2.5 rounded-full text-sm font-bold border transition-colors ${
                   selectedLevel === lvl
-                    ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-black border-slate-900 dark:border-slate-100"
-                    : "bg-white dark:bg-zinc-950 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-zinc-700 hover:border-slate-500"
+                    ? "bg-red-600 text-white border-red-600 shadow-sm"
+                    : "bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-zinc-800 hover:border-red-400"
                 }`}
               >
                 JLPT {lvl} Specification
@@ -1128,17 +1195,17 @@ export default function Home() {
       </section>
 
       {/* ── Visual Japan Gallery (Clean Photographic Cards) ─── */}
-      <section id="gallery" className="py-20 bg-slate-950 text-white">
+      <section id="gallery" className="py-20 bg-slate-50 dark:bg-black text-slate-900 dark:text-white border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-red-500 block mb-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.visuals.tag}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-950 dark:text-white">
               {t.visuals.title}
             </h2>
-            <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
               {t.visuals.subtitle}
             </p>
           </div>
@@ -1148,26 +1215,26 @@ export default function Home() {
             {t.visuals.photos.map((item, index) => (
               <div
                 key={index}
-                className="group relative bg-slate-900 rounded-lg overflow-hidden border border-slate-800 flex flex-col justify-end"
+                className="group relative bg-white dark:bg-zinc-950 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-end"
               >
-                <div className="relative w-full h-64 overflow-hidden bg-slate-950">
+                <div className="relative w-full h-64 overflow-hidden bg-slate-100 dark:bg-zinc-900">
                   <Image
                     src={item.src}
                     alt={item.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 bg-slate-950/40" />
-                  <span className="absolute top-3 right-3 bg-slate-950/80 text-slate-300 text-[11px] font-medium px-2 py-1 rounded border border-slate-700">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                  <span className="absolute top-3 right-3 bg-white/90 dark:bg-black/80 backdrop-blur-xs text-slate-800 dark:text-slate-200 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 dark:border-zinc-700 shadow-xs">
                     📍 {item.location}
                   </span>
                 </div>
-                <div className="p-5 bg-slate-900 border-t border-slate-800">
-                  <h3 className="font-bold text-white text-base mb-1">
+                <div className="p-5 bg-white dark:bg-zinc-950 border-t border-slate-100 dark:border-zinc-800">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base mb-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                     {item.subtitle}
                   </p>
                 </div>
@@ -1261,39 +1328,39 @@ export default function Home() {
       </section>
 
       {/* ── Footer / Official Academy Contact ───────────────── */}
-      <footer id="contact" className="bg-slate-950 text-slate-300 border-t border-slate-800 pt-16 pb-12">
+      <footer id="contact" className="bg-slate-100 dark:bg-black text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-zinc-800 pt-16 pb-12 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Main Footer Brand & Direct Contact Cards Grid */}
-          <div className="grid lg:grid-cols-12 gap-10 pb-14 border-b border-slate-800">
+          <div className="grid lg:grid-cols-12 gap-10 pb-14 border-b border-slate-200 dark:border-zinc-800">
             
             {/* Left Brand Summary (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-700 bg-white shrink-0">
+                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 bg-white shrink-0 shadow-xs">
                   <Image src="/asian.jpeg" alt="Asian nihongo gakku Logo" fill sizes="48px" className="object-cover" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white tracking-tight leading-tight">
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
                     Asian nihongo gakku
                   </h3>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-red-500 font-mono font-bold tracking-wider">アジア日本語学校</span>
-                    <span className="text-slate-600">|</span>
-                    <span className="text-xs text-slate-400 font-mono">Asian nihongo gakku.bd</span>
+                    <span className="text-xs text-red-600 dark:text-red-400 font-mono font-bold tracking-wider">アジア日本語学校</span>
+                    <span className="text-slate-400 dark:text-slate-600">|</span>
+                    <span className="text-xs text-slate-600 dark:text-slate-400 font-mono">Asian nihongo gakku.bd</span>
                   </div>
                 </div>
               </div>
 
-              <p className="text-sm text-slate-400 leading-relaxed max-w-md">
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
                 {lang === "en"
                   ? "Asian nihongo gakku provides standardized Japanese language instruction from JLPT N5 to N3. Committed to student success in Japanese higher education, specified skilled work (SSW), and cultural exchange."
                   : "এশিয়ান নিহঙ্গ গাক্কু জাপানিজ ল্যাঙ্গুয়েজ প্রফিসিয়েন্সি টেস্ট (JLPT N5 থেকে N3) প্রস্তুতির একটি নির্ভরযোগ্য একাডেমি। জাপানে উচ্চশিক্ষা, দক্ষ কর্মী ভিসা ও পেশাগত ক্যারিয়ার গড়তে আমরা প্রতিশ্রুতিবদ্ধ।"}
               </p>
 
               <div className="pt-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-slate-900 border border-slate-800 text-xs text-slate-300 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs text-slate-700 dark:text-slate-300 font-medium shadow-xs">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   {lang === "en" ? "Official Communication Channels" : "অফিসিয়াল যোগাযোগ মাধ্যমসমূহ"}
                 </div>
               </div>
@@ -1307,45 +1374,45 @@ export default function Home() {
                 href="https://wa.me/818061471903"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-4 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-emerald-600/60 transition-all flex items-start gap-3.5"
+                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500/60 shadow-xs hover:shadow-md transition-all flex items-start gap-3.5"
               >
-                <div className="w-10 h-10 rounded-md bg-emerald-950/80 border border-emerald-800/80 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
                   </svg>
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     WhatsApp (Japan)
                   </div>
-                  <div className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors font-mono">
+                  <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors font-mono">
                     08061471903
                   </div>
-                  <div className="text-xs text-emerald-400/80 mt-0.5">
+                  <div className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium">
                     {lang === "en" ? "Chat on WhatsApp →" : "সরাসরি বার্তা পাঠান →"}
                   </div>
                 </div>
               </a>
 
               {/* Bangladesh Contacts Card */}
-              <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-md bg-blue-950/80 border border-blue-800/80 flex items-center justify-center text-blue-400 shrink-0">
+              <div className="p-4 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 shadow-xs flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
                   </svg>
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {lang === "en" ? "Contact in Bangladesh" : "বাংলাদেশ হেল্পলাইন"}
                   </div>
                   <div className="space-y-0.5 mt-1 font-mono text-sm">
                     <div>
-                      <a href="tel:01317909930" className="text-white hover:text-blue-400 font-bold transition-colors">
+                      <a href="tel:01317909930" className="text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 font-bold transition-colors">
                         01317909930
                       </a>
                     </div>
                     <div>
-                      <a href="tel:01611748565" className="text-white hover:text-blue-400 font-bold transition-colors">
+                      <a href="tel:01611748565" className="text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 font-bold transition-colors">
                         01611748565
                       </a>
                     </div>
@@ -1356,21 +1423,21 @@ export default function Home() {
               {/* Official Email Card */}
               <a
                 href="mailto:asiannihongogakku@gmai.com"
-                className="group p-4 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-red-600/60 transition-all flex items-start gap-3.5"
+                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-red-500/60 shadow-xs hover:shadow-md transition-all flex items-start gap-3.5"
               >
-                <div className="w-10 h-10 rounded-md bg-red-950/80 border border-red-800/80 flex items-center justify-center text-red-400 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/80 border border-red-200 dark:border-red-800/80 flex items-center justify-center text-red-600 dark:text-red-400 shrink-0 group-hover:scale-105 transition-transform">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0017.25 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                   </svg>
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {lang === "en" ? "Official Email" : "অফিসিয়াল ইমেইল"}
                   </div>
-                  <div className="text-sm font-bold text-white group-hover:text-red-400 transition-colors break-all">
+                  <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors break-all">
                     asiannihongogakku@gmai.com
                   </div>
-                  <div className="text-xs text-red-400/80 mt-0.5">
+                  <div className="text-xs text-red-600 dark:text-red-400 mt-0.5 font-medium">
                     {lang === "en" ? "Send an email →" : "ইমেইল পাঠান →"}
                   </div>
                 </div>
@@ -1381,21 +1448,21 @@ export default function Home() {
                 href="https://www.facebook.com/profile.php?id=61595811685112"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-4 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-blue-500/60 transition-all flex items-start gap-3.5"
+                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-blue-500/60 shadow-xs hover:shadow-md transition-all flex items-start gap-3.5"
               >
-                <div className="w-10 h-10 rounded-md bg-blue-950/80 border border-blue-800/80 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                   </svg>
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {lang === "en" ? "Facebook Page" : "ফেসবুক পেইজ"}
                   </div>
-                  <div className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
+                  <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     Asian nihongo gakkubd
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5 font-mono">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
                     Asian nihongo gakku.bd
                   </div>
                 </div>
@@ -1406,71 +1473,71 @@ export default function Home() {
           </div>
 
           {/* Secondary Footer Columns */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 py-10 border-b border-slate-800 text-xs">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 py-10 border-b border-slate-200 dark:border-zinc-800 text-xs">
             
             {/* Column 1: Institute Identity */}
             <div className="space-y-2">
-              <h4 className="font-bold uppercase tracking-wider text-white">
+              <h4 className="font-bold uppercase tracking-wider text-slate-900 dark:text-white">
                 {lang === "en" ? "Institute Identity" : "প্রতিষ্ঠানের পরিচিতি"}
               </h4>
-              <p className="text-slate-400">
-                <strong className="text-slate-200">Name:</strong> Asian nihongo gakku
+              <p className="text-slate-600 dark:text-slate-400">
+                <strong className="text-slate-900 dark:text-slate-200">Name:</strong> Asian nihongo gakku
               </p>
-              <p className="text-slate-400">
-                <strong className="text-slate-200">Website:</strong> Asian nihongo gakku.bd
+              <p className="text-slate-600 dark:text-slate-400">
+                <strong className="text-slate-900 dark:text-slate-200">Website:</strong> Asian nihongo gakku.bd
               </p>
-              <p className="text-slate-400">
-                <strong className="text-slate-200">Facebook:</strong> Asian nihongo gakkubd
+              <p className="text-slate-600 dark:text-slate-400">
+                <strong className="text-slate-900 dark:text-slate-200">Facebook:</strong> Asian nihongo gakkubd
               </p>
             </div>
 
             {/* Column 2: Navigation Links */}
             <div>
-              <h4 className="font-bold uppercase tracking-wider text-white mb-2.5">
+              <h4 className="font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-2.5">
                 {t.footer.quickLinks}
               </h4>
-              <ul className="space-y-1.5 text-slate-400">
-                <li><Link href="/about" onClick={(e) => navigateTo("/about", e)} className="hover:text-white transition-colors">{t.nav.about}</Link></li>
-                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">{t.nav.courses}</Link></li>
-                <li><Link href="/curriculum" onClick={(e) => navigateTo("/curriculum", e)} className="hover:text-white transition-colors">{t.nav.curriculum}</Link></li>
-                <li><Link href="/gallery" onClick={(e) => navigateTo("/gallery", e)} className="hover:text-white transition-colors">{t.nav.gallery}</Link></li>
-                <li><Link href="/faq" onClick={(e) => navigateTo("/faq", e)} className="hover:text-white transition-colors">{t.nav.faq}</Link></li>
+              <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
+                <li><Link href="/about" onClick={(e) => navigateTo("/about", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">{t.nav.about}</Link></li>
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">{t.nav.courses}</Link></li>
+                <li><Link href="/curriculum" onClick={(e) => navigateTo("/curriculum", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">{t.nav.curriculum}</Link></li>
+                <li><Link href="/gallery" onClick={(e) => navigateTo("/gallery", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">{t.nav.gallery}</Link></li>
+                <li><Link href="/faq" onClick={(e) => navigateTo("/faq", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">{t.nav.faq}</Link></li>
               </ul>
             </div>
 
             {/* Column 3: Academic Levels */}
             <div>
-              <h4 className="font-bold uppercase tracking-wider text-white mb-2.5">
+              <h4 className="font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-2.5">
                 {t.footer.curriculumLinks}
               </h4>
-              <ul className="space-y-1.5 text-slate-400">
-                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">JLPT N5 (Basic Foundation)</Link></li>
-                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">JLPT N4 (Elementary Communication)</Link></li>
-                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-white transition-colors">JLPT N3 (Intermediate Independence)</Link></li>
-                <li><Link href="/contact" onClick={(e) => navigateTo("/contact", e)} className="hover:text-white transition-colors">SSW & University Advisory</Link></li>
+              <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">JLPT N5 (Basic Foundation)</Link></li>
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">JLPT N4 (Elementary Communication)</Link></li>
+                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">JLPT N3 (Intermediate Independence)</Link></li>
+                <li><Link href="/contact" onClick={(e) => navigateTo("/contact", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">SSW & University Advisory</Link></li>
               </ul>
             </div>
 
             {/* Column 4: Direct Helpdesk */}
             <div className="space-y-2">
-              <h4 className="font-bold uppercase tracking-wider text-white">
+              <h4 className="font-bold uppercase tracking-wider text-slate-900 dark:text-white">
                 {lang === "en" ? "Direct Desk" : "সরাসরি যোগাযোগ"}
               </h4>
-              <p className="text-slate-400">
-                WhatsApp: <a href="https://wa.me/818061471903" className="text-emerald-400 font-mono font-bold hover:underline">08061471903</a>
+              <p className="text-slate-600 dark:text-slate-400">
+                WhatsApp: <a href="https://wa.me/818061471903" className="text-emerald-600 dark:text-emerald-400 font-mono font-bold hover:underline">08061471903</a>
               </p>
-              <p className="text-slate-400">
-                BD Phone: <a href="tel:01317909930" className="text-slate-200 font-mono hover:text-white">01317909930</a>, <a href="tel:01611748565" className="text-slate-200 font-mono hover:text-white">01611748565</a>
+              <p className="text-slate-600 dark:text-slate-400">
+                BD Phone: <a href="tel:01317909930" className="text-slate-800 dark:text-slate-200 font-mono hover:text-red-600 dark:hover:text-white">01317909930</a>, <a href="tel:01611748565" className="text-slate-800 dark:text-slate-200 font-mono hover:text-red-600 dark:hover:text-white">01611748565</a>
               </p>
-              <p className="text-slate-400">
-                Email: <a href="mailto:asiannihongogakku@gmai.com" className="text-slate-200 hover:text-white break-all">asiannihongogakku@gmai.com</a>
+              <p className="text-slate-600 dark:text-slate-400">
+                Email: <a href="mailto:asiannihongogakku@gmai.com" className="text-slate-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-white break-all">asiannihongogakku@gmai.com</a>
               </p>
             </div>
 
           </div>
 
           {/* Bottom Copyright & Credit Bar */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
             <p>© 2026 Asian nihongo gakku.bd. {t.footer.rights}</p>
             <p className="font-mono">{t.footer.developerCredit}</p>
           </div>
