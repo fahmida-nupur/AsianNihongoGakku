@@ -36,6 +36,7 @@ interface ContentDict {
       levelName: string;
       levelKanji: string;
       tier: string;
+      fee: string;
       targetAudience: string;
       kanjiCount: string;
       vocabCount: string;
@@ -142,6 +143,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N5 — Foundational Japanese",
           levelKanji: "入門・基礎 (Basic Foundation)",
           tier: "Beginner Stage",
+          fee: "৳10,000",
           targetAudience: "Absolute beginners with zero prior Japanese knowledge. Mandatory benchmark for Japanese Language School student visas.",
           kanjiCount: "103 Kanji Characters",
           vocabCount: "~800 Essential Words",
@@ -166,6 +168,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N4 — Elementary Proficiency",
           levelKanji: "初級 (Elementary Communication)",
           tier: "Intermediate Preparatory",
+          fee: "৳8,000",
           targetAudience:
             "Graduates of N5 aiming for conversational independence, Specified Skilled Worker (SSW 1) basic pathway, and technical internship programs in Japan.",
           kanjiCount: "300 Kanji Characters",
@@ -192,6 +195,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N3 — Intermediate Mastery",
           levelKanji: "中級 (Intermediate Independence)",
           tier: "Professional Gateway",
+          fee: "৳5,000",
           targetAudience:
             "Students planning for undergraduate degrees in Japan, IT & engineering employment, healthcare/nursing caregiving, or corporate corporate careers.",
           kanjiCount: "650 Kanji Characters",
@@ -378,6 +382,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N5 — প্রাথমিক ফাউন্ডেশন",
           levelKanji: "入門・基礎 (প্রাথমিক ভিত্তি)",
           tier: "শুরুর স্তর",
+          fee: "১০,০০০ ৳",
           targetAudience: "সম্পূর্ণ নতুন শিক্ষার্থী যাদের জাপানি ভাষায় পূর্বজ্ঞান নেই। জাপানের ল্যাঙ্গুয়েজ স্কুলে স্টুডেন্ট ভিসার জন্য ন্যূনতম আবশ্যিক যোগ্যতা।",
           kanjiCount: "১০৩টি মৌলিক কানজি",
           vocabCount: "প্রায় ৮০০টি প্রয়োজনীয় শব্দ",
@@ -402,6 +407,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N4 — দ্বিতীয় ধাপ (এলিমেন্টারি)",
           levelKanji: "初級 (প্রাথমিক কথোপকথন)",
           tier: "মধ্যবর্তী প্রস্তুতি",
+          fee: "৮,০০০ ৳",
           targetAudience:
             "N5 সম্পন্নকারী শিক্ষার্থী যারা সাবলীল কথোপকথন, জাপানে টেকনিক্যাল ইন্টার্নশিপ অথবা স্পেসিফাইড স্কিল্ড ওয়ার্কার (SSW 1) ভিসার জন্য প্রস্তুত হচ্ছেন।",
           kanjiCount: "৩০০টি কানজি বর্ণ",
@@ -428,6 +434,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N3 — মধ্যবর্তী দক্ষতা (ইন্টারমিডিয়েট)",
           levelKanji: "中級 (স্বাধীন যোগাযোগ)",
           tier: "পেশাগত ও উচ্চশিক্ষার স্তর",
+          fee: "৫,০০০ ৳",
           targetAudience:
             "জাপানি বিশ্ববিদ্যালয়ে আন্ডারগ্র্যাজুয়েট ডিগ্রি, আইটি বা ইঞ্জিনিয়ারিং কর্মসংস্থান, কেয়ারগিভিং এবং সরাসরি পেশাগত চাকরির লক্ষ্য রাখা শিক্ষার্থীরা।",
           kanjiCount: "৬৫০টি উন্নত কানজি",
@@ -967,7 +974,10 @@ export default function Home() {
           {/* Key Facts Row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-8 border-t border-slate-800/90 text-left">
             {t.hero.stats.map((stat, idx) => (
-              <div key={idx} className="p-3 bg-slate-900/80 rounded-md border border-slate-800">
+              <div
+                key={idx}
+                className="p-3 bg-slate-900/80 rounded-lg border-2 border-slate-800 hover:border-red-500 transition-all duration-300 shadow-sm"
+              >
                 <div className="text-xl sm:text-2xl font-black text-white">{stat.value}</div>
                 <div className="text-xs text-slate-400 mt-1 font-medium">{stat.label}</div>
               </div>
@@ -998,7 +1008,7 @@ export default function Home() {
             {t.detailsSection.levels.map((lvl) => (
               <div
                 key={lvl.id}
-                className="flex flex-col bg-white dark:bg-black rounded-lg border border-slate-300 dark:border-zinc-800 shadow-sm overflow-hidden"
+                className="flex flex-col bg-white dark:bg-black rounded-xl border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group"
               >
                 {/* Header banner */}
                 <div className="p-6 bg-slate-100 dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800">
@@ -1010,12 +1020,22 @@ export default function Home() {
                       {lvl.tier}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-950 dark:text-white mt-1">
+                  <h3 className="text-xl font-bold text-slate-950 dark:text-white mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
                     {lvl.levelName}
                   </h3>
                   <p className="text-xs font-medium text-red-600 dark:text-red-400 mt-0.5">
                     {lvl.levelKanji}
                   </p>
+
+                  {/* Course Fee Highlight */}
+                  <div className="mt-4 pt-3.5 border-t border-slate-200 dark:border-zinc-800 flex items-baseline justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {lang === "en" ? "Course Fee" : "কোর্স ফি"}
+                    </span>
+                    <span className="text-2xl font-black text-red-600 dark:text-red-500 tracking-tight">
+                      {lvl.fee}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Core Parameters Table / Grid */}
@@ -1101,7 +1121,7 @@ export default function Home() {
                     <Link
                       href="/contact"
                       onClick={(e) => navigateTo("/contact", e)}
-                      className="w-full inline-flex items-center justify-center rounded bg-slate-900 dark:bg-zinc-900 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-semibold py-2.5 transition-colors"
+                      className="w-full inline-flex items-center justify-center rounded-lg bg-slate-900 dark:bg-zinc-900 group-hover:bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-2.5 transition-colors shadow-xs"
                     >
                       {lang === "en" ? "Inquire Regarding " + lvl.id : lvl.id + " সম্পর্কে বিস্তারিত জানুন"} →
                     </Link>
@@ -1146,12 +1166,18 @@ export default function Home() {
           </div>
 
           {/* Tab Content Box */}
-          <div className="bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-200 dark:border-zinc-800 p-6 sm:p-8">
+          <div className="bg-slate-50 dark:bg-zinc-950 rounded-xl border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 transition-colors duration-300 p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 pb-6 border-b border-slate-200 dark:border-zinc-800">
               <div>
-                <span className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
-                  {currentLevelData.tier}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
+                    {currentLevelData.tier}
+                  </span>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50">
+                    {lang === "en" ? "Course Fee: " : "কোর্স ফি: "}
+                    {currentLevelData.fee}
+                  </span>
+                </div>
                 <h3 className="text-2xl font-black text-slate-950 dark:text-white mt-1">
                   {currentLevelData.levelName}
                 </h3>
@@ -1215,7 +1241,7 @@ export default function Home() {
             {t.visuals.photos.map((item, index) => (
               <div
                 key={index}
-                className="group relative bg-white dark:bg-zinc-950 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-end"
+                className="group relative bg-white dark:bg-zinc-950 rounded-xl overflow-hidden border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-end"
               >
                 <div className="relative w-full h-64 overflow-hidden bg-slate-100 dark:bg-zinc-900">
                   <Image
@@ -1265,12 +1291,12 @@ export default function Home() {
             {t.features.items.map((f, i) => (
               <div
                 key={i}
-                className="p-6 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2.5"
+                className="p-6 rounded-xl bg-slate-50 dark:bg-zinc-950 border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-sm hover:shadow-lg transition-all duration-300 space-y-2.5 group"
               >
-                <div className="w-8 h-8 rounded bg-red-600 text-white font-bold flex items-center justify-center text-xs">
+                <div className="w-8 h-8 rounded bg-red-600 text-white font-bold flex items-center justify-center text-xs group-hover:scale-105 transition-transform">
                   0{i + 1}
                 </div>
-                <h3 className="text-base font-bold text-slate-950 dark:text-white">
+                <h3 className="text-base font-bold text-slate-950 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
                   {f.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -1303,7 +1329,7 @@ export default function Home() {
             {t.faq.items.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-md border border-slate-200 dark:border-zinc-800 bg-white dark:bg-black overflow-hidden"
+                className="rounded-xl border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600/70 dark:hover:border-red-500/70 bg-white dark:bg-black transition-all duration-300 overflow-hidden shadow-xs hover:shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
@@ -1374,7 +1400,7 @@ export default function Home() {
                 href="https://wa.me/818061471903"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500/60 shadow-xs hover:shadow-md transition-all flex items-start gap-3.5"
+                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-xs hover:shadow-lg transition-all duration-300 flex items-start gap-3.5"
               >
                 <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -1395,7 +1421,7 @@ export default function Home() {
               </a>
 
               {/* Bangladesh Contacts Card */}
-              <div className="p-4 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 shadow-xs flex items-start gap-3.5">
+              <div className="p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-xs hover:shadow-lg transition-all duration-300 flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
@@ -1423,10 +1449,10 @@ export default function Home() {
               {/* Official Email Card */}
               <a
                 href="mailto:asiannihongogakku@gmai.com"
-                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-red-500/60 shadow-xs hover:shadow-md transition-all flex items-start gap-3.5"
+                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-xs hover:shadow-lg transition-all duration-300 flex items-start gap-3.5"
               >
                 <div className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/80 border border-red-200 dark:border-red-800/80 flex items-center justify-center text-red-600 dark:text-red-400 shrink-0 group-hover:scale-105 transition-transform">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
+                  <svg className="w-5 h-5 fill-none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0017.25 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                   </svg>
                 </div>
@@ -1448,7 +1474,7 @@ export default function Home() {
                 href="https://www.facebook.com/profile.php?id=61595811685112"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-blue-500/60 shadow-xs hover:shadow-md transition-all flex items-start gap-3.5"
+                className="group p-4 rounded-xl bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 hover:border-red-600 dark:hover:border-red-500 shadow-xs hover:shadow-lg transition-all duration-300 flex items-start gap-3.5"
               >
                 <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
