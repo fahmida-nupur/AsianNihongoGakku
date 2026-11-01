@@ -590,7 +590,6 @@ export default function Home() {
   const [lang, setLang] = useState<Language>("en");
   const [selectedLevel, setSelectedLevel] = useState<"N5" | "N4" | "N3">("N5");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
@@ -691,15 +690,15 @@ export default function Home() {
 
   return (
     <div dir="ltr" className="min-h-screen w-full max-w-full overflow-x-clip bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
-      
+
       {/* ── Floating Pill Navigation Bar ───────────────────── */}
-      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-5 transition-all duration-300">
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-2 sm:px-5 transition-all duration-300">
         <div className="max-w-[1400px] mx-auto">
           <div
-            className={`flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 ${
-              isScrolled || mobileMenuOpen
+            className={`flex items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 ${
+              isScrolled
                 ? "bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border border-slate-200/80 dark:border-zinc-800/80 shadow-lg shadow-black/5 dark:shadow-black/40"
-                : "bg-black/35 backdrop-blur-md border border-white/20 shadow-none"
+                : "bg-black/40 backdrop-blur-md border border-white/20 shadow-none"
             }`}
           >
 
@@ -707,9 +706,10 @@ export default function Home() {
             <Link
               href="/"
               onClick={(e) => navigateTo("/", e)}
-              className="flex items-center gap-2.5 shrink-0"
+              className="flex items-center gap-2 shrink-0"
+              title="Asian nihongo gakku"
             >
-              <div className="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shadow-sm bg-white shrink-0">
+              <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shadow-sm bg-white shrink-0">
                 <Image
                   src="/asian.jpeg"
                   alt="Asian Nihongo Gakku Logo"
@@ -719,10 +719,10 @@ export default function Home() {
                   priority
                 />
               </div>
-              <div className="hidden sm:block">
+              <div className="hidden xl:block">
                 <span
                   className={`text-sm font-bold tracking-tight block leading-tight transition-colors ${
-                    isScrolled || mobileMenuOpen
+                    isScrolled
                       ? "text-slate-900 dark:text-white"
                       : "text-white drop-shadow-sm"
                   }`}
@@ -731,7 +731,7 @@ export default function Home() {
                 </span>
                 <span
                   className={`text-[10px] font-medium tracking-wide block transition-colors ${
-                    isScrolled || mobileMenuOpen
+                    isScrolled
                       ? "text-red-600 dark:text-red-400"
                       : "text-red-400 font-semibold"
                   }`}
@@ -741,7 +741,7 @@ export default function Home() {
               </div>
             </Link>
 
-            {/* Desktop Nav Links */}
+            {/* Desktop Full Nav Links (Visible on large screens) */}
             <nav className="hidden lg:flex items-center gap-6 text-sm">
               {[
                 { id: "about", label: t.nav.about },
@@ -780,8 +780,43 @@ export default function Home() {
               })}
             </nav>
 
-            {/* Right Side Controls: Facebook → Lang Toggle → Theme → Hamburger */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Mobile Round Shape Letter Buttons (A -> About, C -> Courses, S -> Syllabus, G -> Gallery, F -> FAQ, C -> Contact) */}
+            <nav className="flex lg:hidden items-center gap-1 sm:gap-1.5">
+              {[
+                { id: "about", label: t.nav.about, letter: "A" },
+                { id: "courses", label: t.nav.courses, letter: "C" },
+                { id: "curriculum", label: t.nav.curriculum, letter: "S" },
+                { id: "gallery", label: t.nav.gallery, letter: "G" },
+                { id: "faq", label: t.nav.faq, letter: "F" },
+                { id: "contact", label: t.nav.contact, letter: "C" },
+              ].map(({ id, label, letter }) => {
+                const isActive = activeSection === id;
+                return (
+                  <Link
+                    key={id}
+                    href={`/${id}`}
+                    onClick={(e) => {
+                      setActiveSection(id);
+                      navigateTo(`/${id}`, e);
+                    }}
+                    title={label}
+                    aria-label={label}
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 border ${
+                      isActive
+                        ? "bg-red-600 text-white border-red-600 shadow-sm scale-110"
+                        : isScrolled
+                        ? "bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-zinc-800 hover:border-red-400 hover:text-red-600"
+                        : "bg-white/15 text-white border-white/25 hover:bg-white/30"
+                    }`}
+                  >
+                    {letter}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right Side Controls: Facebook → Lang Toggle → Theme */}
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
 
               {/* Facebook Icon Only */}
               <a
@@ -792,14 +827,14 @@ export default function Home() {
                 className="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 text-white transition-colors"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                 </svg>
               </a>
 
               {/* Language Toggle */}
               <div
                 className={`flex items-center rounded-full p-0.5 border transition-colors ${
-                  isScrolled || mobileMenuOpen
+                  isScrolled
                     ? "bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-700"
                     : "bg-black/35 backdrop-blur-sm border-white/20"
                 }`}
@@ -807,10 +842,10 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setLang("en")}
-                  className={`px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
+                  className={`px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-full transition-colors ${
                     lang === "en"
                       ? "bg-red-600 text-white shadow-sm"
-                      : isScrolled || mobileMenuOpen
+                      : isScrolled
                       ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       : "text-white/80 hover:text-white"
                   }`}
@@ -821,10 +856,10 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setLang("bn")}
-                  className={`px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
+                  className={`px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-full transition-colors ${
                     lang === "bn"
                       ? "bg-red-600 text-white shadow-sm"
-                      : isScrolled || mobileMenuOpen
+                      : isScrolled
                       ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       : "text-white/80 hover:text-white"
                   }`}
@@ -837,89 +872,19 @@ export default function Home() {
               {/* Theme Toggle */}
               <ThemeToggle
                 className={
-                  isScrolled || mobileMenuOpen
+                  isScrolled
                     ? "text-slate-700 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400"
                     : "text-white/90 hover:text-white"
                 }
               />
-
-              {/* Mobile Hamburger */}
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`lg:hidden p-2 rounded-full border transition-colors ${
-                  isScrolled || mobileMenuOpen
-                    ? "border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-900"
-                    : "border-white/25 bg-black/35 text-white hover:bg-black/50"
-                }`}
-                aria-label="Toggle Navigation Menu"
-              >
-                <svg style={{width:"18px",height:"18px"}} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                  {mobileMenuOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  ) : (
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                  )}
-                </svg>
-              </button>
             </div>
           </div>
-
-          {/* Mobile Dropdown Menu (Centered, portfolio style, WhatsApp removed) */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden mt-2 mx-auto max-w-sm rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-2xl shadow-black/10 dark:shadow-black/50 p-3 sm:p-4 flex flex-col items-center gap-1">
-              <nav className="w-full flex flex-col items-center gap-1">
-                {[
-                  { id: "about", label: t.nav.about },
-                  { id: "courses", label: t.nav.courses },
-                  { id: "curriculum", label: t.nav.curriculum },
-                  { id: "gallery", label: t.nav.gallery },
-                  { id: "faq", label: t.nav.faq },
-                  { id: "contact", label: t.nav.contact },
-                ].map(({ id, label }) => {
-                  const isActive = activeSection === id;
-                  return (
-                    <Link
-                      key={id}
-                      href={`/${id}`}
-                      onClick={(e) => {
-                        setMobileMenuOpen(false);
-                        setActiveSection(id);
-                        navigateTo(`/${id}`, e);
-                      }}
-                      className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-semibold transition-all duration-200 flex items-center justify-center ${
-                        isActive
-                          ? "bg-red-600 text-white font-bold shadow-sm"
-                          : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-red-600 dark:hover:text-red-400"
-                      }`}
-                    >
-                      <span>{label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              {/* Centered Facebook Button */}
-              <div className="w-full pt-2.5 mt-1 border-t border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-center">
-                <a
-                  href="https://www.facebook.com/profile.php?id=61595811685112"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors"
-                >
-                  <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                  </svg>
-                  <span>Facebook</span>
-                </a>
-              </div>
-            </div>
-          )}
         </div>
       </header>
 
       {/* ── Hero Section with Background Picture (jugi.jpg) ── */}
       <section className="relative min-h-[580px] lg:min-h-[680px] flex items-center justify-center overflow-hidden bg-slate-950 text-white">
-        
+
         {/* Background Image */}
         <Image
           src="/jugi.jpg"
@@ -989,7 +954,7 @@ export default function Home() {
       {/* ── Academic Methodology Features (About Us) ────────── */}
       <section id="about" className="py-20 bg-white dark:bg-black transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.features.tag}
@@ -1027,7 +992,7 @@ export default function Home() {
       {/* ── 3 Detailed Cards for JLPT N5, N4, N3 ──────────────── */}
       <section id="courses" className="py-20 bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.detailsSection.tag}
@@ -1077,7 +1042,7 @@ export default function Home() {
 
                 {/* Core Parameters Table / Grid */}
                 <div className="p-6 space-y-5 flex-1 flex flex-col justify-between">
-                  
+
                   {/* Target Audience */}
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
@@ -1175,7 +1140,7 @@ export default function Home() {
       {/* ── Interactive Curriculum Deep-Dive Tabs ────────────── */}
       <section id="curriculum" className="py-20 bg-white dark:bg-black border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {lang === "en" ? "Curriculum Specification" : "সিলেবাস যাচাই"}
@@ -1191,11 +1156,10 @@ export default function Home() {
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
-                className={`px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold border transition-colors ${
-                  selectedLevel === lvl
+                className={`px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold border transition-colors ${selectedLevel === lvl
                     ? "bg-red-600 text-white border-red-600 shadow-sm"
                     : "bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-zinc-800 hover:border-red-400"
-                }`}
+                  }`}
               >
                 JLPT {lvl} Specification
               </button>
@@ -1260,7 +1224,7 @@ export default function Home() {
       {/* ── Visual Japan Gallery (Clean Photographic Cards) ─── */}
       <section id="gallery" className="py-20 bg-slate-50 dark:bg-black text-slate-900 dark:text-white border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.visuals.tag}
@@ -1311,7 +1275,7 @@ export default function Home() {
       {/* ── FAQ Section ──────────────────────────────────────── */}
       <section id="faq" className="py-20 bg-white dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.faq.tag}
@@ -1337,9 +1301,8 @@ export default function Home() {
                 >
                   <span>{item.q}</span>
                   <svg
-                    className={`w-5 h-5 text-red-600 shrink-0 transition-transform duration-300 ${
-                      openFaq === idx ? "rotate-180" : "rotate-0"
-                    }`}
+                    className={`w-5 h-5 text-red-600 shrink-0 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : "rotate-0"
+                      }`}
                     fill="none"
                     viewBox="0 0 24 24"
                     strokeWidth={2.5}
@@ -1363,10 +1326,10 @@ export default function Home() {
       {/* ── Footer / Official Academy Contact ───────────────── */}
       <footer id="contact" className="bg-slate-100 dark:bg-black text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-zinc-800 pt-16 pb-4 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Main Footer Brand & Direct Contact Cards Grid */}
           <div className="grid lg:grid-cols-12 gap-10 pb-14 border-b border-slate-200 dark:border-zinc-800">
-            
+
             {/* Left Brand Summary (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
@@ -1399,7 +1362,7 @@ export default function Home() {
 
             {/* Right Contact Channels Grid (7 cols) */}
             <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-              
+
               {/* WhatsApp Card */}
               <a
                 href="https://wa.me/818061471903"
@@ -1409,7 +1372,7 @@ export default function Home() {
               >
                 <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                   </svg>
                 </div>
                 <div>
@@ -1483,7 +1446,7 @@ export default function Home() {
               >
                 <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                   </svg>
                 </div>
                 <div>
@@ -1502,7 +1465,7 @@ export default function Home() {
 
           {/* Secondary Footer Columns */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 py-10 border-b border-slate-200 dark:border-zinc-800 text-xs">
-            
+
             {/* Column 1: Institute Identity */}
             <div className="space-y-2">
               <h4 className="font-bold uppercase tracking-wider text-slate-900 dark:text-white">
