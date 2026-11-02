@@ -19,13 +19,16 @@
   --foreground: #ededed;
 }
 
-/* Force LTR direction so the scrollbar is strictly on the RIGHT side, and prevent horizontal overflow */
+/* Force LTR direction so the scrollbar is strictly on the RIGHT side, prevent horizontal overflow and remove overscroll bounce */
 html,
 body {
+  margin: 0;
+  padding: 0;
   direction: ltr !important;
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
+  overscroll-behavior-y: none;
 }
 
 /* Custom Scrollbar on Right Side (like fahmidanupur.vercel.app) */
