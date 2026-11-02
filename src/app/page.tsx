@@ -736,7 +736,7 @@ export default function Home() {
                       : "text-red-400 font-semibold"
                   }`}
                 >
-                  アジア日本語学校
+                  日本語で、もっと広がる世界
                 </span>
               </div>
             </Link>
@@ -1338,10 +1338,10 @@ export default function Home() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
-                    Asian nihongo gakku
+                    Asian Nihongo Gakku
                   </h3>
                   <div className="mt-0.5">
-                    <span className="text-xs text-red-600 dark:text-red-400 font-mono font-bold tracking-wider">アジア日本語学校</span>
+                    <span className="text-xs text-red-600 dark:text-red-400 font-mono font-bold tracking-wider">日本語で、もっと広がる世界</span>
                   </div>
                 </div>
               </div>
