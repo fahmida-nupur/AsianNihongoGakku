@@ -692,7 +692,7 @@ export default function Home() {
     <div dir="ltr" className="min-h-screen w-full max-w-full overflow-x-clip bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
 
       {/* ── Floating Pill Navigation Bar ───────────────────── */}
-      <header className="fixed top-1 sm:top-4 inset-x-0 z-50 px-2 sm:px-5 transition-all duration-300">
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-2 sm:px-5 transition-all duration-300">
         <div className="max-w-[1400px] mx-auto">
           <div
             className={`flex items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 ${
@@ -883,7 +883,7 @@ export default function Home() {
       </header>
 
       {/* ── Hero Section with Background Picture (jugi.jpg) ── */}
-      <section className="relative min-h-[480px] sm:min-h-[580px] lg:min-h-[680px] flex items-center justify-center overflow-hidden bg-slate-950 text-white">
+      <section className="relative min-h-[580px] lg:min-h-[680px] flex items-center justify-center overflow-hidden bg-slate-950 text-white">
 
         {/* Background Image */}
         <Image
@@ -899,7 +899,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-slate-950/70" />
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-36 pb-10 sm:pb-20 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 pb-20 text-center">
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
             {t.hero.titlePrimary} <br className="hidden sm:inline" />
@@ -914,7 +914,7 @@ export default function Home() {
             Japanese Language &amp; Visa Consultancy Center in BD
           </p>
 
-          <p className="text-base sm:text-lg lg:text-xl font-bold text-white max-w-3xl mx-auto leading-relaxed mb-8 sm:mb-10 drop-shadow-sm">
+          <p className="text-base sm:text-lg lg:text-xl font-bold text-white max-w-3xl mx-auto leading-relaxed mb-10 drop-shadow-sm">
             {t.hero.subtitle}
           </p>
 
@@ -936,7 +936,7 @@ export default function Home() {
           </div>
 
           {/* Key Facts Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 sm:mt-14 pt-6 sm:pt-8 border-t border-slate-800/90 text-left">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-8 border-t border-slate-800/90 text-left">
             {t.hero.stats.map((stat, idx) => (
               <div
                 key={idx}
@@ -952,10 +952,10 @@ export default function Home() {
       </section>
 
       {/* ── Academic Methodology Features (About Us) ────────── */}
-      <section id="about" className="py-10 sm:py-20 bg-white dark:bg-black transition-colors duration-200">
+      <section id="about" className="py-20 bg-white dark:bg-black transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.features.tag}
             </span>
@@ -990,10 +990,10 @@ export default function Home() {
       </section>
 
       {/* ── 3 Detailed Cards for JLPT N5, N4, N3 ──────────────── */}
-      <section id="courses" className="py-10 sm:py-20 bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
+      <section id="courses" className="py-20 bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.detailsSection.tag}
             </span>
@@ -1138,10 +1138,10 @@ export default function Home() {
       </section>
 
       {/* ── Interactive Curriculum Deep-Dive Tabs ────────────── */}
-      <section id="curriculum" className="py-10 sm:py-20 bg-white dark:bg-black border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
+      <section id="curriculum" className="py-20 bg-white dark:bg-black border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
+          <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {lang === "en" ? "Curriculum Specification" : "সিলেবাস যাচাই"}
             </span>
@@ -1151,7 +1151,7 @@ export default function Home() {
           </div>
 
           {/* Level Switcher Tab Buttons */}
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 sm:mb-10">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
             {(["N5", "N4", "N3"] as const).map((lvl) => (
               <button
                 key={lvl}
@@ -1222,10 +1222,10 @@ export default function Home() {
       </section>
 
       {/* ── Visual Japan Gallery (Clean Photographic Cards) ─── */}
-      <section id="gallery" className="py-10 sm:py-20 bg-slate-50 dark:bg-black text-slate-900 dark:text-white border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
+      <section id="gallery" className="py-20 bg-slate-50 dark:bg-black text-slate-900 dark:text-white border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.visuals.tag}
             </span>
@@ -1273,10 +1273,10 @@ export default function Home() {
       </section>
 
       {/* ── FAQ Section ──────────────────────────────────────── */}
-      <section id="faq" className="py-10 sm:py-20 bg-white dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
+      <section id="faq" className="py-20 bg-white dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 block mb-2">
               {t.faq.tag}
             </span>
@@ -1324,11 +1324,11 @@ export default function Home() {
       </section>
 
       {/* ── Footer / Official Academy Contact ───────────────── */}
-      <footer id="contact" className="bg-slate-100 dark:bg-black text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-zinc-800 pt-8 sm:pt-16 pb-3 sm:pb-4 transition-colors duration-200">
+      <footer id="contact" className="bg-slate-100 dark:bg-black text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-zinc-800 pt-16 pb-4 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Main Footer Brand & Direct Contact Cards Grid */}
-          <div className="grid lg:grid-cols-12 gap-6 sm:gap-10 pb-8 sm:pb-14 border-b border-slate-200 dark:border-zinc-800">
+          <div className="grid lg:grid-cols-12 gap-10 pb-14 border-b border-slate-200 dark:border-zinc-800">
 
             {/* Left Brand Summary (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
@@ -1464,7 +1464,7 @@ export default function Home() {
           </div>
 
           {/* Secondary Footer Columns */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 py-6 sm:py-10 border-b border-slate-200 dark:border-zinc-800 text-xs">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 py-10 border-b border-slate-200 dark:border-zinc-800 text-xs">
 
             {/* Column 1: Institute Identity */}
             <div className="space-y-2">
