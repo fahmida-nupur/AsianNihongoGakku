@@ -689,7 +689,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div dir="ltr" className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 m-0 p-0">
+    <div dir="ltr" className="min-h-screen w-full max-w-full overflow-x-clip bg-white dark:bg-black text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
 
       {/* ── Floating Pill Navigation Bar ───────────────────── */}
       <header className="fixed top-1 sm:top-4 inset-x-0 z-50 px-2 sm:px-5 transition-all duration-300">
