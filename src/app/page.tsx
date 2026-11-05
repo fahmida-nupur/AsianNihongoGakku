@@ -778,42 +778,15 @@ export default function Home() {
               </a>
 
               {/* Language Toggle */}
-              <div
-                className={`flex items-center rounded-full p-0.5 border transition-colors ${
-                  isScrolled
-                    ? "bg-white/70 dark:bg-[#17263c] border-rose-200 dark:border-[#24384f]"
-                    : "bg-black/35 backdrop-blur-sm border-white/20"
-                }`}
+              <button
+                type="button"
+                onClick={() => setLang(lang === "en" ? "bn" : "en")}
+                className="px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-full bg-red-600 hover:bg-red-700 text-white shadow-sm transition-colors"
+                aria-label={lang === "en" ? "Switch to Bengali" : "Switch to English"}
+                title={lang === "en" ? "বাংলায় দেখুন" : "View in English"}
               >
-                <button
-                  type="button"
-                  onClick={() => setLang("en")}
-                  className={`px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-full transition-colors ${
-                    lang === "en"
-                      ? "bg-red-600 text-white shadow-sm"
-                      : isScrolled
-                      ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                      : "text-white/80 hover:text-white"
-                  }`}
-                  aria-label="Switch to English"
-                >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang("bn")}
-                  className={`px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-full transition-colors ${
-                    lang === "bn"
-                      ? "bg-red-600 text-white shadow-sm"
-                      : isScrolled
-                      ? "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                      : "text-white/80 hover:text-white"
-                  }`}
-                  aria-label="Switch to Bengali"
-                >
-                  বাং
-                </button>
-              </div>
+                {lang === "en" ? "Eng" : "বাং"}
+              </button>
 
               {/* Theme Toggle */}
               <ThemeToggle
@@ -857,7 +830,7 @@ export default function Home() {
 
           {/* Main page tagline */}
           <p className="text-base sm:text-lg font-semibold text-white/80 tracking-wide mb-6">
-            Japanese Language &amp; Visa Consultancy Center in BD
+            Japanese Language School &amp; Educational Consultancy Center BD
           </p>
 
           <p className="text-base sm:text-lg lg:text-xl font-bold text-white max-w-3xl mx-auto leading-relaxed mb-10 drop-shadow-sm">
