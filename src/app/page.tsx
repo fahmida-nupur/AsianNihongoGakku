@@ -32,7 +32,7 @@ interface ContentDict {
     subtitle: string;
     levelLabel: string;
     levels: {
-      id: "N5" | "N4" | "N3";
+      id: "N5" | "N4";
       levelName: string;
       levelKanji: string;
       tier: string;
@@ -118,14 +118,14 @@ const CONTENT: Record<Language, ContentDict> = {
     hero: {
       badge: "Premier Japanese Language & Cultural Academy",
       titlePrimary: "Master Japanese with Precision.",
-      titleHighlight: "Journey from N5 to N3",
+      titleHighlight: "Journey from N5 to N4",
       titleSecondary: "for Higher Education and Careers in Japan.",
       subtitle:
         "Asian Nihongo Gakku provides rigorous, standardized Japanese language education. Designed specifically for university aspirants, technical interns, and professionals seeking JLPT certification.",
       ctaPrimary: "Explore JLPT Levels",
       ctaSecondary: "Academic Syllabus",
       stats: [
-        { value: "JLPT N5–N3", label: "Structured Curriculum" },
+        { value: "JLPT N5–N4", label: "Structured Curriculum" },
         { value: "100% Certified", label: "Native & JLPT Faculty" },
         { value: "95%+", label: "JLPT Examination Pass Rate" },
         { value: "500+", label: "Scholars & Visa Recipients" },
@@ -133,7 +133,7 @@ const CONTENT: Record<Language, ContentDict> = {
     },
     detailsSection: {
       tag: "Comprehensive Academic Framework",
-      title: "JLPT Proficiency Levels (N5 to N3)",
+      title: "JLPT Proficiency Levels (N5 to N4)",
       subtitle:
         "Detailed breakdown of competence criteria, Kanji characters, vocabulary volume, and legal visa eligibility for each Japanese Language Proficiency Test tier.",
       levelLabel: "Level",
@@ -168,7 +168,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N4 — Elementary Proficiency",
           levelKanji: "初級 (Elementary Communication)",
           tier: "Intermediate Preparatory",
-          fee: "৳8,000",
+          fee: "৳20,000",
           targetAudience:
             "Graduates of N5 aiming for conversational independence, Specified Skilled Worker (SSW 1) basic pathway, and technical internship programs in Japan.",
           kanjiCount: "300 Kanji Characters",
@@ -188,33 +188,6 @@ const CONTENT: Record<Language, ContentDict> = {
             "Workplace Manners, Etiquette & Basic Instructions",
             "Reading Short Paragraphs & Practical Bulletins",
             "Timed JLPT N4 Listening Comprehension Modules",
-          ],
-        },
-        {
-          id: "N3",
-          levelName: "JLPT N3 — Intermediate Mastery",
-          levelKanji: "中級 (Intermediate Independence)",
-          tier: "Professional Gateway",
-          fee: "৳5,000",
-          targetAudience:
-            "Students planning for undergraduate degrees in Japan, IT & engineering employment, healthcare/nursing caregiving, or corporate corporate careers.",
-          kanjiCount: "650 Kanji Characters",
-          vocabCount: "~3,750 Contextual Words",
-          studyHours: "600 – 700 Cumulative Hours",
-          duration: "5 – 6 Months (Dedicated Pace)",
-          grammarScope:
-            "Nuanced discourse markers, expressing conjecture, obligation, giving and receiving (授受表現), introduction to formal Keigo (Sonkeigo and Kenjougo).",
-          listeningReading:
-            "Read newspaper headlines, editorial columns, and operational workplace instructions. Understand spoken dialogue at near-native speed with context.",
-          examPattern: "Language Knowledge (Vocabulary): 30 min | Language Knowledge (Grammar & Reading): 70 min | Listening: 40 min.",
-          careerVisaScope:
-            "Standard corporate threshold for white-collar jobs, bilingual IT engineers, university admissions, and long-term career residency in Japan.",
-          keyTopics: [
-            "350+ Advanced Kanji Compounds (Jukugo)",
-            "Business Communication, Formal Emails & Polite Keigo",
-            "Advanced Reading Strategies for Complex Passages",
-            "Live Audio Comprehension at Natural Japanese Pace",
-            "Comprehensive JLPT N3 Simulated Mock Tests",
           ],
         },
       ],
@@ -264,7 +237,7 @@ const CONTENT: Record<Language, ContentDict> = {
       items: [
         {
           title: "Standardized JLPT Curriculum",
-          desc: "Our syllabus is rigorously mapped against official Japan Foundation standards for N5, N4, and N3 examinations.",
+          desc: "Our syllabus is rigorously mapped against official Japan Foundation standards for N5 and N4 examinations.",
         },
         {
           title: "Native & Certified Faculty",
@@ -298,8 +271,8 @@ const CONTENT: Record<Language, ContentDict> = {
           a: "No prior knowledge of the Japanese language is needed. Our N5 syllabus begins from the very foundation—correct stroke orders for Hiragana and Katakana, followed systematically by phonetic pronunciation and basic grammatical particles.",
         },
         {
-          q: "How many months of study are recommended to advance from N5 to N3?",
-          a: "For dedicated students studying 8 to 10 hours weekly, reaching JLPT N3 typically requires 12 to 15 months of consistent, structured instruction. Each level builds cumulatively upon the previous tier's Kanji and grammatical structures.",
+          q: "How many months of study are recommended to advance from N5 to N4?",
+          a: "For dedicated students studying 8 to 10 hours weekly, reaching JLPT N4 typically requires 7 to 9 months of consistent, structured instruction. Each level builds cumulatively upon the previous tier's Kanji and grammatical structures.",
         },
         {
           q: "Is JLPT N4 sufficient for Specified Skilled Worker (SSW) visas in Japan?",
@@ -328,7 +301,7 @@ const CONTENT: Record<Language, ContentDict> = {
       phoneLabel: "Admissions Desk",
       phoneVal: "+880 1700-000000 / +880 1800-000000",
       formTitle: "Submit Academic Inquiry",
-      formDesc: "Have questions about the N5–N3 curriculum? Complete the form and our advisor will reply promptly.",
+      formDesc: "Have questions about the N5–N4 curriculum? Complete the form and our advisor will reply promptly.",
       namePlaceholder: "Your Full Name",
       phonePlaceholder: "Phone / WhatsApp Number",
       emailPlaceholder: "Email Address",
@@ -338,7 +311,7 @@ const CONTENT: Record<Language, ContentDict> = {
     },
     footer: {
       brandBio:
-        "Asian Nihongo Gakku is a dedicated Japanese language academy in Bangladesh committed to excellence in JLPT N5–N3 preparation, cultural literacy, and higher education guidance for Japan.",
+        "Asian Nihongo Gakku is a dedicated Japanese language academy in Bangladesh committed to excellence in JLPT N5–N4 preparation, cultural literacy, and higher education guidance for Japan.",
       quickLinks: "Navigation",
       curriculumLinks: "Academic Levels",
       rights: "All rights reserved. Asian Nihongo Gakku.",
@@ -357,14 +330,14 @@ const CONTENT: Record<Language, ContentDict> = {
     hero: {
       badge: "জাপানি ভাষা ও সংস্কৃতি শিক্ষা কেন্দ্র",
       titlePrimary: "সঠিক পদ্ধতিতে জাপানি ভাষা শিখুন।",
-      titleHighlight: "N5 থেকে N3 পর্যন্ত পূর্ণাঙ্গ প্রস্তুতি",
+      titleHighlight: "N5 থেকে N4 পর্যন্ত পূর্ণাঙ্গ প্রস্তুতি",
       titleSecondary: "জাপানে উচ্চশিক্ষা ও ক্যারিয়ারের নির্ভরযোগ্য পথ।",
       subtitle:
         "এশিয়ান নিহঙ্গ গাক্কু আন্তর্জাতিক মানসম্মত জাপানি ভাষা শিক্ষা প্রদান করে। যারা জাপানি বিশ্ববিদ্যালয়ে ভর্তি, কারিগরি ইন্টার্নশিপ বা কর্মসংস্থানের জন্য JLPT পরীক্ষায় উত্তীর্ণ হতে চান, তাদের জন্য আমাদের কোর্স বিশেষভাবে প্রণীত।",
       ctaPrimary: "কোর্স সিলেবাস দেখুন",
       ctaSecondary: "একাডেমিক তথ্য",
       stats: [
-        { value: "JLPT N5–N3", label: "ধারাবাহিক পাঠ্যক্রম" },
+        { value: "JLPT N5–N4", label: "ধারাবাহিক পাঠ্যক্রম" },
         { value: "১০০% সার্টিফাইড", label: "অভিজ্ঞ ও জাপানে প্রশিক্ষণপ্রাপ্ত শিক্ষক" },
         { value: "৯৫%+", label: "জেএলপিটি পাসের হার" },
         { value: "৫০০+", label: "সফল শিক্ষার্থী ও ভিসা প্রাপক" },
@@ -372,7 +345,7 @@ const CONTENT: Record<Language, ContentDict> = {
     },
     detailsSection: {
       tag: "বিস্তারিত পাঠ্যক্রম রূপরেখা",
-      title: "জেএলপিটি লেভেল বিবরণ (N5 থেকে N3)",
+      title: "জেএলপিটি লেভেল বিবরণ (N5 থেকে N4)",
       subtitle:
         "জাপানিজ ল্যাঙ্গুয়েজ প্রফিসিয়েন্সি টেস্টের প্রতিটি লেভেলের কানজি সংখ্যা, শব্দভাণ্ডার, ব্যাকরণ এবং ভিসা উপযোগীতার স্পষ্ট ও পূর্ণাঙ্গ রূপরেখা।",
       levelLabel: "লেভেল",
@@ -407,7 +380,7 @@ const CONTENT: Record<Language, ContentDict> = {
           levelName: "JLPT N4 — দ্বিতীয় ধাপ (এলিমেন্টারি)",
           levelKanji: "初級 (প্রাথমিক কথোপকথন)",
           tier: "মধ্যবর্তী প্রস্তুতি",
-          fee: "৮,০০০ ৳",
+          fee: "২০,০০০ ৳",
           targetAudience:
             "N5 সম্পন্নকারী শিক্ষার্থী যারা সাবলীল কথোপকথন, জাপানে টেকনিক্যাল ইন্টার্নশিপ অথবা স্পেসিফাইড স্কিল্ড ওয়ার্কার (SSW 1) ভিসার জন্য প্রস্তুত হচ্ছেন।",
           kanjiCount: "৩০০টি কানজি বর্ণ",
@@ -427,33 +400,6 @@ const CONTENT: Record<Language, ContentDict> = {
             "জাপানি কর্মক্ষেত্রের শিষ্টাচার ও সাধারণ নির্দেশনা",
             "ছোট ছোট নোটিশ, ইমেইল ও অনুচ্ছেদ পাঠের দক্ষতা",
             "টাইমারভিত্তিক JLPT N4 লিসেনিং মডিউল অনুশীলন",
-          ],
-        },
-        {
-          id: "N3",
-          levelName: "JLPT N3 — মধ্যবর্তী দক্ষতা (ইন্টারমিডিয়েট)",
-          levelKanji: "中級 (স্বাধীন যোগাযোগ)",
-          tier: "পেশাগত ও উচ্চশিক্ষার স্তর",
-          fee: "৫,০০০ ৳",
-          targetAudience:
-            "জাপানি বিশ্ববিদ্যালয়ে আন্ডারগ্র্যাজুয়েট ডিগ্রি, আইটি বা ইঞ্জিনিয়ারিং কর্মসংস্থান, কেয়ারগিভিং এবং সরাসরি পেশাগত চাকরির লক্ষ্য রাখা শিক্ষার্থীরা।",
-          kanjiCount: "৬৫০টি উন্নত কানজি",
-          vocabCount: "প্রায় ৩,৭৫০টি প্রাতিষ্ঠানিক শব্দ",
-          studyHours: "৬০০ – ৭০০ মোট পাঠ ঘণ্টা",
-          duration: "৫ – ৬ মাস (নির্ধারিত গতি)",
-          grammarScope:
-            "সূক্ষ্ম অর্থবহ ব্যাকরণিক প্যাটার্ন, অনুমান ও বাধ্যবাধকতা প্রকাশ, আদান-প্রদানমূলক অভিব্যক্তি (授受表現), সম্মানসূচক ভাষা কেইগো (Sonkeigo ও Kenjougo)-র সূচনা।",
-          listeningReading:
-            "সংবাদপত্রের শিরোনাম, সংক্ষিপ্ত নিবন্ধ ও অফিসের নির্দেশনা পাঠ। স্বাভাবিক জাপানি গতিতে চলা কথোপকথনের সারমর্ম ও প্রেক্ষাপট বোঝা।",
-          examPattern: "শব্দজ্ঞান: ৩০ মিনিট | ব্যাকরণ ও রিডিং: ৭০ মিনিট | লিসেনিং: ৪০ মিনিট।",
-          careerVisaScope:
-            "হোয়াইট-কলার চাকরি, আইটি ইঞ্জিনিয়ার, কেয়ারগিভার এবং জাপানি বিশ্ববিদ্যালয়গুলোতে উচ্চশিক্ষার প্রধান মানদণ্ড।",
-          keyTopics: [
-            "৩৫০টির বেশি উন্নত কানজি শব্দযুগল (জুকুগো)",
-            "ব্যবসায়িক যোগাযোগ, ফরমাল ইমেইল ও মার্জিত কেইগো",
-            "জটিল অনুচ্ছেদ থেকে দ্রুত সঠিক উত্তর চিহ্নিত করার কৌশল",
-            "স্বাভাবিক জাপানি গতির অডিও কথোপকথন বিশ্লেষণ",
-            "সম্পূর্ণ সিমুলেটেড JLPT N3 মক টেস্ট সিরিজ",
           ],
         },
       ],
@@ -503,7 +449,7 @@ const CONTENT: Record<Language, ContentDict> = {
       items: [
         {
           title: "জেএলপিটি মানসম্মত পাঠ্যক্রম",
-          desc: "জাপান ফাউন্ডেশন এবং জেইইএস-এর অফিশিয়াল নির্দেশিকা অনুসারে N5, N4 ও N3 সিলেবাস পরিচালিত হয়।",
+          desc: "জাপান ফাউন্ডেশন এবং জেইইএস-এর অফিশিয়াল নির্দেশিকা অনুসারে N5 ও N4 সিলেবাস পরিচালিত হয়।",
         },
         {
           title: "দক্ষ ও সার্টিফাইড শিক্ষক",
@@ -537,8 +483,8 @@ const CONTENT: Record<Language, ContentDict> = {
           a: "না, কোনো পূর্ব অভিজ্ঞতার প্রয়োজন নেই। আমাদের কোর্স শুরু হয় একেবারে বর্ণমালা হিরাগানা ও কাতাকানা লিখন এবং মৌলিক উচ্চারণ থেকে।",
         },
         {
-          q: "N5 থেকে N3 পর্যন্ত পৌঁছাতে সাধারণত কত সময় লাগে?",
-          a: "নিয়মিত প্রতি সপ্তাহে ৮-১০ ঘণ্টা পাঠচর্চা করলে সাধারণত ১২ থেকে ১৫ মাসের মধ্যে একজন শিক্ষার্থী N3 স্তরে পৌঁছাতে সক্ষম হন।",
+          q: "N5 থেকে N4 পর্যন্ত পৌঁছাতে সাধারণত কত সময় লাগে?",
+          a: "নিয়মিত প্রতি সপ্তাহে ৮-১০ ঘণ্টা পাঠচর্চা করলে সাধারণত ৭ থেকে ৯ মাসের মধ্যে একজন শিক্ষার্থী N4 স্তরে পৌঁছাতে সক্ষম হন।",
         },
         {
           q: "জাপানে SSW (স্পেসিফাইড স্কিল্ড ওয়ার্কার) ভিসার জন্য কোন লেভেল দরকার?",
@@ -577,7 +523,7 @@ const CONTENT: Record<Language, ContentDict> = {
     },
     footer: {
       brandBio:
-        "এশিয়ান নিহঙ্গ গাক্কু বাংলাদেশের একটি দায়িত্বশীল জাপানি ভাষা প্রশিক্ষণ একাডেমি, যা JLPT N5–N3 প্রস্তুতি এবং জাপানে উচ্চশিক্ষার নির্ভরযোগ্য পরামর্শ প্রদানে অঙ্গীকারবদ্ধ।",
+        "এশিয়ান নিহঙ্গ গাক্কু বাংলাদেশের একটি দায়িত্বশীল জাপানি ভাষা প্রশিক্ষণ একাডেমি, যা JLPT N5–N4 প্রস্তুতি এবং জাপানে উচ্চশিক্ষার নির্ভরযোগ্য পরামর্শ প্রদানে অঙ্গীকারবদ্ধ।",
       quickLinks: "নেভিগেশন",
       curriculumLinks: "একাডেমিক লেভেল",
       rights: "সর্বস্বত্ব সংরক্ষিত। এশিয়ান নিহঙ্গ গাক্কু।",
@@ -588,7 +534,7 @@ const CONTENT: Record<Language, ContentDict> = {
 
 export default function Home() {
   const [lang, setLang] = useState<Language>("en");
-  const [selectedLevel, setSelectedLevel] = useState<"N5" | "N4" | "N3">("N5");
+  const [selectedLevel, setSelectedLevel] = useState<"N5" | "N4">("N5");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -697,8 +643,8 @@ export default function Home() {
           <div
             className={`flex items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 ${
               isScrolled
-                ? "bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border border-slate-200/80 dark:border-zinc-800/80 shadow-lg shadow-black/5 dark:shadow-black/40"
-                : "bg-black/40 backdrop-blur-md border border-white/20 shadow-none"
+                ? "bg-[#fdf2f4]/95 dark:bg-[#0f1b2d]/95 backdrop-blur-lg border border-rose-200/80 dark:border-[#1e3048] shadow-lg shadow-black/5 dark:shadow-black/50"
+                : "bg-transparent border border-transparent shadow-none"
             }`}
           >
 
@@ -765,7 +711,7 @@ export default function Home() {
                         ? "text-red-600 dark:text-red-400 font-bold"
                         : isScrolled
                         ? "font-medium text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400"
-                        : "font-semibold text-white/95 hover:text-white"
+                        : "font-semibold text-white/95 hover:text-white drop-shadow-md"
                     }`}
                   >
                     <span>{label}</span>
@@ -805,7 +751,7 @@ export default function Home() {
                       isActive
                         ? "bg-red-600 text-white border-red-600 shadow-sm scale-110"
                         : isScrolled
-                        ? "bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-zinc-800 hover:border-red-400 hover:text-red-600"
+                        ? "bg-white/70 dark:bg-[#17263c] text-slate-700 dark:text-slate-300 border-rose-200 dark:border-[#24384f] hover:border-red-400 hover:text-red-600"
                         : "bg-white/15 text-white border-white/25 hover:bg-white/30"
                     }`}
                   >
@@ -835,7 +781,7 @@ export default function Home() {
               <div
                 className={`flex items-center rounded-full p-0.5 border transition-colors ${
                   isScrolled
-                    ? "bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-700"
+                    ? "bg-white/70 dark:bg-[#17263c] border-rose-200 dark:border-[#24384f]"
                     : "bg-black/35 backdrop-blur-sm border-white/20"
                 }`}
               >
@@ -989,7 +935,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 3 Detailed Cards for JLPT N5, N4, N3 ──────────────── */}
+      {/* ── Detailed Cards for JLPT N5, N4 ──────────────── */}
       <section id="courses" className="py-20 bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1005,8 +951,8 @@ export default function Home() {
             </p>
           </div>
 
-          {/* 3 Detail Cards Grid */}
-          <div className="grid lg:grid-cols-3 gap-8 items-stretch">
+          {/* Detail Cards Grid */}
+          <div className="grid md:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
             {t.detailsSection.levels.map((lvl) => (
               <div
                 key={lvl.id}
@@ -1146,13 +1092,13 @@ export default function Home() {
               {lang === "en" ? "Curriculum Specification" : "সিলেবাস যাচাই"}
             </span>
             <h2 className="text-3xl font-black text-slate-950 dark:text-white">
-              {lang === "en" ? "Compare N5, N4 and N3 Requirements" : "N5, N4 ও N3 সিলেবাসের তুলনা"}
+              {lang === "en" ? "Compare N5 and N4 Requirements" : "N5 ও N4 সিলেবাসের তুলনা"}
             </h2>
           </div>
 
           {/* Level Switcher Tab Buttons */}
           <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
-            {(["N5", "N4", "N3"] as const).map((lvl) => (
+            {(["N5", "N4"] as const).map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
@@ -1348,8 +1294,8 @@ export default function Home() {
 
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
                 {lang === "en"
-                  ? "Asian nihongo gakku provides standardized Japanese language instruction from JLPT N5 to N3. Committed to student success in Japanese higher education, specified skilled work (SSW), and cultural exchange."
-                  : "এশিয়ান নিহঙ্গ গাক্কু জাপানিজ ল্যাঙ্গুয়েজ প্রফিসিয়েন্সি টেস্ট (JLPT N5 থেকে N3) প্রস্তুতির একটি নির্ভরযোগ্য একাডেমি। জাপানে উচ্চশিক্ষা, দক্ষ কর্মী ভিসা ও পেশাগত ক্যারিয়ার গড়তে আমরা প্রতিশ্রুতিবদ্ধ।"}
+                  ? "Asian nihongo gakku provides standardized Japanese language instruction from JLPT N5 to N4. Committed to student success in Japanese higher education, specified skilled work (SSW), and cultural exchange."
+                  : "এশিয়ান নিহঙ্গ গাক্কু জাপানিজ ল্যাঙ্গুয়েজ প্রফিসিয়েন্সি টেস্ট (JLPT N5 থেকে N4) প্রস্তুতির একটি নির্ভরযোগ্য একাডেমি। জাপানে উচ্চশিক্ষা, দক্ষ কর্মী ভিসা ও পেশাগত ক্যারিয়ার গড়তে আমরা প্রতিশ্রুতিবদ্ধ।"}
               </p>
 
               <div className="pt-2">
@@ -1504,7 +1450,6 @@ export default function Home() {
               <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
                 <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">JLPT N5 (Basic Foundation)</Link></li>
                 <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">JLPT N4 (Elementary Communication)</Link></li>
-                <li><Link href="/courses" onClick={(e) => navigateTo("/courses", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">JLPT N3 (Intermediate Independence)</Link></li>
                 <li><Link href="/contact" onClick={(e) => navigateTo("/contact", e)} className="hover:text-red-600 dark:hover:text-white transition-colors">SSW & University Advisory</Link></li>
               </ul>
             </div>
